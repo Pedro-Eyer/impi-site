@@ -896,8 +896,9 @@ html:not(.js) .htx-panels { gap: 16px; }
   .htx-panel h4 { font-size: 24px; }
   .hp-how .head b { font-size: 18px; }
   .hp-how li { font-size: 15px; }
-  /* setas sobre a imagem do card, iguais às das terapias do NUTEA */
+  /* setas na divisão imagem/conteúdo, iguais às das terapias do NUTEA */
   .htx-col { position: relative; }
+  .htx-panel .htx-info { padding-top: 38px; }
   .htx-nav {
     position: absolute; left: 10px; right: 10px; z-index: 3;
     top: calc(var(--htx-arrow-top, 140px) - 22px); pointer-events: none;
@@ -1378,7 +1379,7 @@ html:not(.js) .htx-panels { gap: 16px; }
   .js .ter-panel { display: none; }
   .js .ter-panel.is-active { display: flex; }
   .ter-figure { aspect-ratio: 16 / 10; }
-  .ter-content { padding: 20px 20px 22px; gap: 12px; }
+  .ter-content { padding: 30px 20px 22px; gap: 12px; }
   .ter-title { gap: 12px; }
   .ter-title h4 { font-size: 21px; margin: 0; }
   .ter-content .txt { font-size: 15px; line-height: 1.55; }
@@ -1388,7 +1389,7 @@ html:not(.js) .htx-panels { gap: 16px; }
 
   .ter-arrow {
     display: inline-flex; align-items: center; justify-content: center;
-    position: absolute; z-index: 3; top: calc(31.25cqw - 22px);
+    position: absolute; z-index: 3; top: calc(62.5cqw - 22px);   /* na divisão foto/conteúdo (foto 16:10) */
     width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
     background: rgba(255,255,255,.94); color: var(--azul);
     box-shadow: 0 6px 18px rgba(0,20,50,.25);

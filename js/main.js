@@ -326,13 +326,13 @@
     nav.hidden = false;
     select(0);
 
-    // Celular: as setas ficam sobre a imagem do card (mesmo padrão das terapias do NUTEA).
-    // A altura da imagem varia com a largura, então o JS calcula o centro dela.
+    // Celular: as setas ficam na divisão entre a imagem e o conteúdo do card (mesmo
+    // padrão das terapias do NUTEA). A altura da imagem varia com a largura, então o JS calcula.
     var panelsBox = root.querySelector(".htx-panels");
     function placeArrows() {
       var media = panels[current].querySelector(".htx-media");
       if (!media || !panelsBox) return;
-      var top = panelsBox.offsetTop + media.offsetHeight / 2;
+      var top = panelsBox.offsetTop + media.offsetHeight; // na divisão imagem/conteúdo
       root.style.setProperty("--htx-arrow-top", Math.round(top) + "px");
     }
     placeArrows();
