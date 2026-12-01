@@ -387,9 +387,18 @@
       b.addEventListener("focus", function () { if (hoverSelect.matches) go(); });
     });
 
-    // Celular: arrastar o card para o lado passa para a próxima/anterior terapia visível.
+    // Celular: setas nas laterais da foto e arrastar o card para o lado
+    // passam para a próxima/anterior terapia visível.
     var panelsBox = document.querySelector(".ter-panels");
     if (panelsBox) {
+      [["prev", -1, "Terapia anterior", "M15 6l-6 6 6 6"], ["next", 1, "Próxima terapia", "M9 6l6 6-6 6"]].forEach(function (a) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "ter-arrow ter-arrow--" + a[0];
+        btn.setAttribute("aria-label", a[2]);
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + a[3] + '"></path></svg>';
+        btn.addEventListener("click", function () { stepTher(a[1]); restart(); });
+        panelsBox.appendChild(btn);
+      });
       var sx = 0, sy = 0, tracking = false;
       panelsBox.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) { tracking = false; return; }
@@ -414,7 +423,9 @@
     var layout = document.querySelector(".ter-layout");
     var hover = false, focusIn = false, visible = false, touchHold = 0, timer = null;
     layout.style.setProperty("--ter-int", INTERVAL + "ms");
-    function running() { return !reduce && !hover && !focusIn && visible && !document.hidden && Date.now() > touchHold; }
+    var mobileMq = window.matchMedia("(max-width: 920px)");
+    // No celular não troca sozinho: os cards têm alturas diferentes e a página "pularia" durante a leitura.
+    function running() { return !reduce && !mobileMq.matches && !hover && !focusIn && visible && !document.hidden && Date.now() > touchHold; }
     function stepTher(dir) {
       var vis = items.filter(function (b) { return !b.classList.contains("is-hidden"); });
       if (vis.length < 2) return;
@@ -436,6 +447,7 @@
     layout.addEventListener("focusout", function (e) { if (!layout.contains(e.relatedTarget)) { focusIn = false; restart(); } });
     layout.addEventListener("touchstart", function () { touchHold = Date.now() + 8000; clearTimeout(timer); layout.classList.remove("is-auto"); setTimeout(restart, 8050); }, { passive: true });
     document.addEventListener("visibilitychange", restart);
+    mobileMq.addEventListener("change", restart);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(layout);
     } else { visible = true; restart(); }
@@ -510,7 +522,9 @@
 
     // rolagem automática: pausa com mouse em cima, foco, fora da tela ou "reduzir movimento"
     var hover = false, focusIn = false, visible = false, timer = null;
-    function running() { return !reduce && !hover && !focusIn && visible && !document.hidden; }
+    var mobileMq = window.matchMedia("(max-width: 920px)");
+    // No celular não troca sozinho: os cards têm alturas diferentes e a página "pularia" durante a leitura.
+    function running() { return !reduce && !mobileMq.matches && !hover && !focusIn && visible && !document.hidden; }
     function restart() {
       clearTimeout(timer);
       progress.classList.remove("is-running"); void progress.offsetWidth;

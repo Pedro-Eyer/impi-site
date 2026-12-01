@@ -1356,6 +1356,37 @@ html:not(.js) .htx-panels { gap: 16px; }
 }
 .js .ter-panels { grid-template-columns: minmax(0, 1fr); }
 .ter-panel, .ter-card { min-width: 0; }
+
+/* setas de navegação das terapias (só no celular/tablet; criadas pelo JS) */
+.ter-arrow { display: none; }
+@media (max-width: 920px) {
+  /* card do tamanho do próprio conteúdo (sem o espaço em branco do card mais alto) */
+  .js .ter-panels { position: relative; top: auto; container-type: inline-size; }
+  .js .ter-panel { display: none; }
+  .js .ter-panel.is-active { display: flex; }
+  .ter-figure { aspect-ratio: 16 / 10; }
+  .ter-content { padding: 20px 20px 22px; gap: 12px; }
+  .ter-title { gap: 12px; }
+  .ter-title h4 { font-size: 21px; margin: 0; }
+  .ter-content .txt { font-size: 15px; line-height: 1.55; }
+  .ter-indicada { padding: 12px 14px; }
+  .ter-ind-list li { font-size: 14px; line-height: 1.4; }
+  .ter-content > .btn { align-self: stretch !important; justify-content: center; min-height: 48px; }
+
+  .ter-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: absolute; z-index: 3; top: calc(31.25cqw - 22px);
+    width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.94); color: var(--azul);
+    box-shadow: 0 6px 18px rgba(0,20,50,.25);
+    -webkit-tap-highlight-color: transparent; transition: transform .15s ease;
+  }
+  .ter-arrow:active { transform: scale(.92); }
+  .ter-arrow:focus-visible { outline: 2px solid var(--vermelho-claro); outline-offset: 2px; }
+  .ter-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ter-arrow--prev { left: 10px; }
+  .ter-arrow--next { right: 10px; }
+}
 @media (max-width: 560px) {
   #psicologia .cond-grid, #psiquiatria .cond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cond-card { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
