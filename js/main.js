@@ -376,12 +376,33 @@
       if (!activeStillVisible && firstVisible) activate(firstVisible.dataset.ther);
     }
 
+    // Passar o mouse só troca no desktop (lista vertical). No celular/tablet a lista
+    // desliza na horizontal ao ativar uma terapia, e o hover criava um efeito cascata
+    // (a próxima passava por baixo do cursor e era ativada também) — lá, só toque/clique.
+    var hoverSelect = window.matchMedia("(min-width: 921px) and (hover: hover)");
     items.forEach(function (b) {
       var go = function () { if (currentTher !== b.dataset.ther) activate(b.dataset.ther); };
       b.addEventListener("click", go);
-      b.addEventListener("mouseenter", go);
-      b.addEventListener("focus", go);
+      b.addEventListener("mouseenter", function () { if (hoverSelect.matches) go(); });
+      b.addEventListener("focus", function () { if (hoverSelect.matches) go(); });
     });
+
+    // Celular: arrastar o card para o lado passa para a próxima/anterior terapia visível.
+    var panelsBox = document.querySelector(".ter-panels");
+    if (panelsBox) {
+      var sx = 0, sy = 0, tracking = false;
+      panelsBox.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      panelsBox.addEventListener("touchend", function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // gesto vertical = rolar a página
+        stepTher(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
 
     filters.forEach(function (f) {
       f.addEventListener("click", function () { filterGroup(f.dataset.group); restart(); });
@@ -394,12 +415,13 @@
     var hover = false, focusIn = false, visible = false, touchHold = 0, timer = null;
     layout.style.setProperty("--ter-int", INTERVAL + "ms");
     function running() { return !reduce && !hover && !focusIn && visible && !document.hidden && Date.now() > touchHold; }
-    function nextTher() {
+    function stepTher(dir) {
       var vis = items.filter(function (b) { return !b.classList.contains("is-hidden"); });
       if (vis.length < 2) return;
       var i = vis.findIndex(function (b) { return b.dataset.ther === currentTher; });
-      activate(vis[(i + 1) % vis.length].dataset.ther);
+      activate(vis[(i + dir + vis.length) % vis.length].dataset.ther);
     }
+    function nextTher() { stepTher(1); }
     function restart() {
       clearTimeout(timer);
       layout.classList.remove("is-auto"); void layout.offsetWidth;
