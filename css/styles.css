@@ -585,8 +585,20 @@ section[id] { scroll-margin-top: 90px; }
   .js .estr-slide.is-next { transform: translateX(-24%) scale(.78); }
   .estr-slide figcaption { left: 14px; bottom: 14px; }
   .estr-tagline { font-size: 20px; }
-  .certs-list { gap: 20px; }
-  .cert-badge img { height: 88px; }
+  /* certificações: carrossel em uma linha, rolagem horizontal (arrasta com o dedo) */
+  .certs-list {
+    align-self: stretch; flex-wrap: nowrap; justify-content: flex-start; gap: 22px;
+    margin: 0 -20px; padding: 6px 20px 16px;
+    overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory; scroll-padding: 0 20px;
+    scrollbar-width: thin; scrollbar-color: #C9D3E1 transparent;
+  }
+  .certs-list::-webkit-scrollbar { height: 4px; }
+  .certs-list::-webkit-scrollbar-thumb { background: #C9D3E1; border-radius: 4px; }
+  .certs-list::-webkit-scrollbar-track { background: transparent; margin: 0 20px; }
+  .cert-badge { flex: none; scroll-snap-align: start; }
+  .cert-badge img { height: 92px; }
+  .cert-badge:hover img { transform: none; }
 
   .areas { padding: 72px 0; }
   .areas-head { align-items: flex-start; }
@@ -1360,8 +1372,6 @@ html:not(.js) .htx-panels { gap: 16px; }
   .htx-side { padding: 22px 20px 24px; }
   .ht-recursos h3 { font-size: clamp(22px, 6.8vw, 26px); }
   .trust-item b { white-space: nowrap; }
-  .certs-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 16px 8px; }
-  .cert-badge img { height: 76px; max-width: 100%; object-fit: contain; }
 }
 @media (max-width: 380px) {
   .trust-item b { font-size: 17px; }
