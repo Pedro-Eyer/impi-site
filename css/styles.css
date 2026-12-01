@@ -1440,3 +1440,24 @@ html:not(.js) .htx-panels { gap: 16px; }
 .ter-ind-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .ter-ind-list li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.45; color: var(--texto); }
 .ter-ind-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--vermelho); }
+
+/* ==========================================================================
+   Barra de confiança no celular/tablet: faixa de uma linha com rolagem
+   automática (mesma lógica dos convênios e certificações; ver initTrust no JS)
+   ========================================================================== */
+.trust-item.is-clone { display: none; }   /* cópias do loop: só na faixa do celular */
+@media (max-width: 920px) {
+  .trust-grid {
+    display: flex; flex-wrap: nowrap; gap: 0; padding: 18px 0;
+    overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+    overscroll-behavior-x: contain; cursor: grab;
+  }
+  .trust-grid::-webkit-scrollbar { display: none; }
+  .trust-grid.is-dragging { cursor: grabbing; }
+  .trust-item, .trust-item.is-clone { display: flex; flex: none; padding: 4px 22px; }
+  .trust-item + .trust-item,
+  .trust-item:nth-child(even),
+  .trust-item:last-child:nth-child(odd) { grid-column: auto; border-top: 0; border-left: 1px solid var(--borda); padding-top: 4px; }
+  .trust-item b { font-size: 19px; white-space: nowrap; }
+  .trust-item span { font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; }
+}

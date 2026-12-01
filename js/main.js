@@ -156,6 +156,7 @@
   initHtParticles(); // Partículas brilhantes no fundo do IMPI High Tech
   initConvenios();  // Carrossel de convênios
   initCerts();      // Certificações em carrossel no celular
+  initTrust();      // Barra de confiança em faixa rolante no celular
   initEstrutura();  // Carrossel de fotos da estrutura
 
   function initConvenios() {
@@ -171,6 +172,15 @@
     if (!list) return;
     var mq = window.matchMedia("(max-width: 920px)");
     initMarquee(list, list, { speed: 0.45, active: function () { return mq.matches; } });
+  }
+
+  // Barra de confiança (abaixo do hero): no celular/tablet vira faixa de uma
+  // linha com rolagem automática; no desktop continua a barra fixa de 5 colunas.
+  function initTrust() {
+    var grid = document.querySelector(".trust-grid");
+    if (!grid) return;
+    var mq = window.matchMedia("(max-width: 920px)");
+    initMarquee(grid, grid, { speed: 0.4, active: function () { return mq.matches; } });
   }
 
   // Carrossel horizontal com rolagem automática em loop, pausa ao tocar/passar
