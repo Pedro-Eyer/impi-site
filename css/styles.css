@@ -1488,11 +1488,12 @@ html:not(.js) .htx-panels { gap: 16px; }
   .estr-feat .cap { font-size: 10.5px; letter-spacing: .02em; }
 }
 
-/* Áreas no celular: cards com mais profundidade (sombra em camadas + borda sutil) */
-@media (max-width: 920px) {
-  .area-card {
-    border: 1px solid rgba(0,42,99,.06);
-    box-shadow: 0 1px 2px rgba(0,42,99,.06), 0 8px 16px rgba(0,42,99,.08), 0 22px 44px rgba(0,42,99,.12);
-  }
-  .area-card .ic { box-shadow: 0 0 0 6px var(--fundo-suave), 0 8px 18px rgba(0,42,99,.22); }
+/* Áreas: cards com mais profundidade (sombra em camadas + borda sutil) */
+.area-card {
+  border: 1px solid rgba(0,42,99,.06);
+  box-shadow: 0 1px 2px rgba(0,42,99,.06), 0 8px 16px rgba(0,42,99,.08), 0 22px 44px rgba(0,42,99,.12);
 }
+.area-card:hover {
+  box-shadow: 0 2px 4px rgba(0,42,99,.07), 0 12px 24px rgba(0,42,99,.10), 0 32px 60px rgba(0,42,99,.18);
+}
+.area-card .ic { box-shadow: 0 0 0 6px var(--fundo-suave), 0 8px 18px rgba(0,42,99,.22); }
