@@ -896,7 +896,20 @@ html:not(.js) .htx-panels { gap: 16px; }
   .htx-panel h4 { font-size: 24px; }
   .hp-how .head b { font-size: 18px; }
   .hp-how li { font-size: 15px; }
-  .htx-arrow { padding: 0; width: 48px; justify-content: center; }
+  /* setas sobre a imagem do card, iguais às das terapias do NUTEA */
+  .htx-col { position: relative; }
+  .htx-nav {
+    position: absolute; left: 10px; right: 10px; z-index: 3;
+    top: calc(var(--htx-arrow-top, 140px) - 22px); pointer-events: none;
+  }
+  .htx-arrow {
+    pointer-events: auto; padding: 0; width: 44px; min-height: 44px; height: 44px; justify-content: center;
+    border: 0; background: rgba(255,255,255,.94); box-shadow: 0 6px 18px rgba(0,20,50,.25);
+    -webkit-tap-highlight-color: transparent; transition: transform .15s ease;
+  }
+  .htx-arrow:hover { border: 0; box-shadow: 0 6px 18px rgba(0,20,50,.25); }
+  .htx-arrow:active { transform: scale(.92); }
+  .htx-arrow svg { width: 22px; height: 22px; stroke-width: 2.4; }
   .htx-arrow b { display: none; }
 }
 

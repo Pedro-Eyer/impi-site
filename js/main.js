@@ -325,6 +325,18 @@
     next.addEventListener("click", function () { select(current + 1, true); });
     nav.hidden = false;
     select(0);
+
+    // Celular: as setas ficam sobre a imagem do card (mesmo padrão das terapias do NUTEA).
+    // A altura da imagem varia com a largura, então o JS calcula o centro dela.
+    var panelsBox = root.querySelector(".htx-panels");
+    function placeArrows() {
+      var media = panels[current].querySelector(".htx-media");
+      if (!media || !panelsBox) return;
+      var top = panelsBox.offsetTop + media.offsetHeight / 2;
+      root.style.setProperty("--htx-arrow-top", Math.round(top) + "px");
+    }
+    placeArrows();
+    window.addEventListener("resize", placeArrows);
   }
 
   function initTerapias() {
