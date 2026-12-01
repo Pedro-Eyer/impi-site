@@ -189,6 +189,14 @@ section[id] { scroll-margin-top: 90px; }
 }
 .nav-toggle:hover { background: var(--nav-hover-bg); }
 .nav-toggle svg { width: 26px; height: 26px; stroke: var(--nav-fg); stroke-width: 2; fill: none; stroke-linecap: round; transition: stroke .3s ease-out; }
+/* barras do hambúrguer viram "X" quando o menu abre */
+.nav-toggle .bar { transform-box: fill-box; transform-origin: center; transition: transform .25s ease, opacity .2s ease; }
+.nav-toggle[aria-expanded="true"] .bar-1 { transform: translateY(5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .bar-2 { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .bar-3 { transform: translateY(-5px) rotate(-45deg); }
+/* fundo escurecido atrás do menu mobile */
+.nav-backdrop { display: none; }
+@media (prefers-reduced-motion: reduce) { .nav-toggle .bar { transition: none; } }
 
 /* ==========================================================================
    Hero
@@ -374,8 +382,28 @@ section[id] { scroll-margin-top: 90px; }
   /* Header: pílula + menu em card abaixo (acordeão em "Áreas") */
   .nav-shell { padding: 0 16px; gap: 12px; min-height: 68px; }
   .site-header.is-scrolled .nav-shell { margin: 12px 14px 0; padding: 0 10px 0 16px; min-height: 56px; max-width: none; }
-  .nav-toggle { display: inline-flex; }
+  .nav-toggle { display: inline-flex; margin-left: auto; margin-right: -6px; }  /* hambúrguer no canto direito */
   .header-cta { display: none; }   /* CTA do desktop oculto no mobile */
+
+  /* menu aberto: header vira pílula branca (logo colorida, ícone azul) mesmo no topo */
+  .site-header.menu-open { --nav-fg: var(--azul); --nav-hover-bg: var(--fundo-suave); }
+  .site-header.menu-open .nav-shell {
+    margin: 12px 14px 0; padding: 0 10px 0 16px; min-height: 56px; max-width: none;
+    background: #fff; border-radius: 999px; border-color: rgba(0,42,99,.08);
+    box-shadow: 0 12px 34px rgba(0,42,99,.12);
+  }
+  .site-header.menu-open .brand-logo { height: 34px; }
+  .site-header.menu-open .brand-logo--light { display: none; }
+  .site-header.menu-open .brand-logo--dark { display: block; }
+  .site-header.menu-open .nav-link { text-shadow: none; }
+  .nav-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 40;
+    background: rgba(0, 20, 50, .45); opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .nav-backdrop.is-visible { opacity: 1; pointer-events: auto; }
+  body.menu-locked { overflow: hidden; }
+  body.menu-locked .wa-float { opacity: 0; pointer-events: none; }
 
   .nav {
     position: absolute; top: calc(100% + 10px); left: 0; right: 0;
@@ -383,7 +411,7 @@ section[id] { scroll-margin-top: 90px; }
     background: #fff; border: 1px solid #E6EBF2; border-radius: 20px;
     box-shadow: 0 24px 60px rgba(0,42,99,.16);
     padding: 12px; display: none;
-    max-height: calc(100vh - 120px); overflow-y: auto;
+    max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
   }
   .nav.is-open { display: flex; }
   .nav-link { color: var(--azul); width: 100%; justify-content: flex-start; font-size: 16px; padding: 14px 16px; }

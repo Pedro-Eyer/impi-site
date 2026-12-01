@@ -77,18 +77,26 @@
     }
 
     // 3) Menu mobile (card abaixo da pílula).
-    var closeMobile = function () {
+    var backdrop = document.getElementById("nav-backdrop");
+    var setMobile = function (open) {
       if (!nav || !toggle) return;
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Abrir menu");
+      nav.classList.toggle("is-open", open);
+      header.classList.toggle("menu-open", open);
+      document.body.classList.toggle("menu-locked", open);
+      if (backdrop) backdrop.classList.toggle("is-visible", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      if (!open) closeDropdown();
     };
+    var closeMobile = function () { setMobile(false); };
     if (toggle && nav) {
       toggle.addEventListener("click", function () {
-        var open = nav.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-        if (!open) closeDropdown();
+        setMobile(!nav.classList.contains("is-open"));
+      });
+      if (backdrop) backdrop.addEventListener("click", closeMobile);
+      // Se a tela virar desktop com o menu aberto, fecha e destrava a rolagem.
+      window.matchMedia("(min-width: 921px)").addEventListener("change", function (e) {
+        if (e.matches) closeMobile();
       });
       // Fecha ao clicar num link de navegação (âncoras e itens do dropdown).
       nav.querySelectorAll("a").forEach(function (link) {
