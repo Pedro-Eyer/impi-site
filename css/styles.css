@@ -344,6 +344,10 @@ section[id] { scroll-margin-top: 90px; }
   .hist-card-media { aspect-ratio: 3 / 4; }
   .hist-mvv { margin-top: 48px; padding: 40px 0; }
   .hist-mvv-grid { grid-template-columns: 1fr; gap: 28px; }
+  /* celular: Missão, Visão e Valores centralizados, separados por uma linha fina */
+  .hist-mvv-item { text-align: center; }
+  .hist-mvv-head { justify-content: center; }
+  .hist-mvv-item + .hist-mvv-item { border-top: 1px solid rgba(255,255,255,.12); padding-top: 28px; }
   .hist-axis { gap: 12px; }
   .hist-axis-year { font-size: 15px; }
   .hist-axis-mid { font-size: 11px; letter-spacing: .1em; }
