@@ -155,39 +155,65 @@
   initBioStats();   // Medidores do Biofeedback
   initHtParticles(); // Partículas brilhantes no fundo do IMPI High Tech
   initConvenios();  // Carrossel de convênios
+  initCerts();      // Certificações em carrossel no celular
   initEstrutura();  // Carrossel de fotos da estrutura
 
   function initConvenios() {
     var marquee = document.querySelector(".conv-marquee");
     if (!marquee) return;
-    var track = marquee.querySelector(".conv-track");
-    if (!track) return;
+    initMarquee(marquee, marquee.querySelector(".conv-track"), { speed: 0.6 });
+  }
 
-    // Duplica os cards para uma rolagem contínua (loop sem emenda).
-    Array.prototype.slice.call(track.children).forEach(function (node) {
+  // Certificações: no celular/tablet viram carrossel com rolagem automática;
+  // no desktop ficam fixas (as cópias do loop são escondidas via CSS).
+  function initCerts() {
+    var list = document.querySelector(".certs-list");
+    if (!list) return;
+    var mq = window.matchMedia("(max-width: 920px)");
+    initMarquee(list, list, { speed: 0.45, active: function () { return mq.matches; } });
+  }
+
+  // Carrossel horizontal com rolagem automática em loop, pausa ao tocar/passar
+  // o mouse e arrasto com mouse ou dedo. `scroller` é o elemento com overflow;
+  // `track` guarda os itens (pode ser o mesmo elemento).
+  function initMarquee(scroller, track, opts) {
+    if (!scroller || !track) return;
+    var active = opts.active || function () { return true; };
+    var items = Array.prototype.slice.call(track.children);
+    if (!items.length) return;
+
+    // Duplica os itens para uma rolagem contínua (loop sem emenda).
+    items.forEach(function (node) {
       var clone = node.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
+      clone.classList.add("is-clone");
       track.appendChild(clone);
     });
+    var firstClone = track.children[items.length];
 
-    var half = track.scrollWidth / 2;
+    // Distância exata de um ciclo: do 1º item até a sua cópia.
+    var period = 0;
+    function measure() { period = firstClone.offsetLeft - items[0].offsetLeft; }
+    measure();
+
     var paused = false, dragging = false, moved = false, startX = 0, startScroll = 0;
     // pos é a posição real (float); scrollLeft arredonda para inteiro, por isso
     // acumulamos aqui e só escrevemos no scrollLeft.
-    var pos = 0, speed = 0.6;
+    var pos = 0, speed = opts.speed || 0.6;
 
     function wrap() {
-      if (marquee.scrollLeft >= half) marquee.scrollLeft -= half;
-      else if (marquee.scrollLeft < 0) marquee.scrollLeft += half;
+      if (period <= 0) return;
+      if (scroller.scrollLeft >= period) scroller.scrollLeft -= period;
+      else if (scroller.scrollLeft < 0) scroller.scrollLeft += period;
     }
 
     // Rolagem automática (desligada com "reduzir movimento").
     if (!reduce) {
       var tick = function () {
-        if (!paused && !dragging) {
+        if (!paused && !dragging && period > 0 && active()) {
           pos += speed;
-          if (pos >= half) pos -= half;
-          marquee.scrollLeft = pos;
+          if (pos >= period) pos -= period;
+          scroller.scrollLeft = pos;
         }
         requestAnimationFrame(tick);
       };
@@ -195,36 +221,40 @@
     }
 
     // Pausa ao passar o mouse ou tocar.
-    marquee.addEventListener("mouseenter", function () { paused = true; });
-    marquee.addEventListener("mouseleave", function () { paused = false; });
-    marquee.addEventListener("touchstart", function () { paused = true; }, { passive: true });
-    marquee.addEventListener("touchend", function () { paused = false; });
+    scroller.addEventListener("mouseenter", function () { paused = true; });
+    scroller.addEventListener("mouseleave", function () { paused = false; });
+    scroller.addEventListener("touchstart", function () { paused = true; }, { passive: true });
+    scroller.addEventListener("touchend", function () { paused = false; });
 
     // Arrastar (mouse e toque). touch-action: pan-y deixa a rolagem vertical da página livre.
-    marquee.style.touchAction = "pan-y";
-    marquee.addEventListener("pointerdown", function (e) {
-      dragging = true; moved = false; startX = e.clientX; startScroll = marquee.scrollLeft;
-      marquee.classList.add("is-dragging");
-      try { marquee.setPointerCapture(e.pointerId); } catch (_) {}
+    scroller.style.touchAction = "pan-y";
+    scroller.addEventListener("pointerdown", function (e) {
+      if (!active()) return;
+      dragging = true; moved = false; startX = e.clientX; startScroll = scroller.scrollLeft;
+      scroller.classList.add("is-dragging");
+      try { scroller.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    marquee.addEventListener("pointermove", function (e) {
+    scroller.addEventListener("pointermove", function (e) {
       if (!dragging) return;
       var dx = e.clientX - startX;
       if (Math.abs(dx) > 3) moved = true;
-      marquee.scrollLeft = startScroll - dx;
+      scroller.scrollLeft = startScroll - dx;
     });
     var endDrag = function (e) {
       if (!dragging) return;
-      dragging = false; marquee.classList.remove("is-dragging"); wrap();
-      pos = marquee.scrollLeft; // ressincroniza a rolagem automática
-      try { marquee.releasePointerCapture(e.pointerId); } catch (_) {}
+      dragging = false; scroller.classList.remove("is-dragging"); wrap();
+      pos = scroller.scrollLeft; // ressincroniza a rolagem automática
+      try { scroller.releasePointerCapture(e.pointerId); } catch (_) {}
     };
-    marquee.addEventListener("pointerup", endDrag);
-    marquee.addEventListener("pointercancel", endDrag);
+    scroller.addEventListener("pointerup", endDrag);
+    scroller.addEventListener("pointercancel", endDrag);
     // Evita clique acidental logo após arrastar.
-    marquee.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    scroller.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 
-    window.addEventListener("resize", function () { half = track.scrollWidth / 2; });
+    window.addEventListener("resize", function () {
+      measure();
+      if (!active()) { pos = 0; scroller.scrollLeft = 0; }
+    });
   }
 
   function initHighTech() {

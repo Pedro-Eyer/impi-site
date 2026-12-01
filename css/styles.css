@@ -548,6 +548,7 @@ section[id] { scroll-margin-top: 90px; }
 .cert-badge { display: inline-flex; }
 .cert-badge img { height: 118px; width: auto; display: block; transition: transform .2s ease; }
 .cert-badge:hover img { transform: translateY(-4px) scale(1.04); }
+.cert-badge.is-clone { display: none; }   /* cópias do loop: só no carrossel do celular */
 
 /* ==========================================================================
    Nossas áreas
@@ -590,13 +591,13 @@ section[id] { scroll-margin-top: 90px; }
     align-self: stretch; flex-wrap: nowrap; justify-content: flex-start; gap: 22px;
     margin: 0 -20px; padding: 6px 20px 16px;
     overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory; scroll-padding: 0 20px;
-    scrollbar-width: thin; scrollbar-color: #C9D3E1 transparent;
+    scrollbar-width: none; -ms-overflow-style: none; cursor: grab;
   }
-  .certs-list::-webkit-scrollbar { height: 4px; }
-  .certs-list::-webkit-scrollbar-thumb { background: #C9D3E1; border-radius: 4px; }
-  .certs-list::-webkit-scrollbar-track { background: transparent; margin: 0 20px; }
-  .cert-badge { flex: none; scroll-snap-align: start; }
+  .certs-list::-webkit-scrollbar { display: none; }
+  .certs-list.is-dragging { cursor: grabbing; }
+  .cert-badge { flex: none; }
+  .cert-badge.is-clone { display: inline-flex; }
+  .cert-badge img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
   .cert-badge img { height: 92px; }
   .cert-badge:hover img { transform: none; }
 
