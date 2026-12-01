@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMPI — Psicologia, Psiquiatria e Terapias em Brasília</title>
+  <meta name="description" content="Instituto de Medicina e Psicologia Integradas: psicologia, psiquiatria, NUTEA e IMPI High Tech no Lago Sul e em Águas Claras, Brasília.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ====================================================================
+       Header — menu fixo (sticky durante toda a rolagem)
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#topo" aria-label="IMPI — Instituto de Medicina e Psicologia Integradas, ir para o início">
+        <!-- topo transparente (hero escuro): logo branca -->
+        <picture class="brand-logo brand-logo--light">
+          <source srcset="assets/img/logo-impi-branca.webp" type="image/webp">
+          <img src="assets/img/logo-impi-branca.png" alt="IMPI" width="726" height="250">
+        </picture>
+        <!-- pílula (fundo branco): logo colorida -->
+        <picture class="brand-logo brand-logo--dark">
+          <source srcset="assets/img/logo-impi-cor.webp" type="image/webp">
+          <img src="assets/img/logo-impi-cor.png" alt="IMPI" width="726" height="249">
+        </picture>
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a class="nav-link" href="#historia">Nossa história</a>
+        <a class="nav-link" href="#estrutura">Estrutura</a>
+
+        <!-- Dropdown Áreas: hover no desktop, clique/toque no mobile -->
+        <div class="nav-dd">
+          <button type="button" class="nav-link nav-dd-btn" id="areas-btn" aria-haspopup="true" aria-expanded="false" aria-controls="areas-menu">
+            Áreas
+            <svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="nav-dd-panel" id="areas-menu" role="menu" aria-label="Áreas de atendimento">
+            <a class="dd-item" role="menuitem" href="#nutea"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h3.5v1.5a1.75 1.75 0 1 0 3.5 0V4H20v5h-1.5a1.75 1.75 0 1 0 0 3.5H20V20h-5v-1.5a1.75 1.75 0 1 0-3.5 0V20H4v-5h1.5a1.75 1.75 0 1 0 0-3.5H4V4z"></path></svg></span><span class="dd-text"><b>IMPI NUTEA</b><small>Crianças e adolescentes neurodivergentes</small></span></a>
+            <a class="dd-item" role="menuitem" href="#hightech"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5"></path></svg></span><span class="dd-text"><b>IMPI High Tech</b><small>Tecnologia a favor do desenvolvimento</small></span></a>
+            <a class="dd-item" role="menuitem" href="#psicologia"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"></path></svg></span><span class="dd-text"><b>Psicologia</b><small>Atendimento infantil, adulto e geriátrico</small></span></a>
+            <a class="dd-item" role="menuitem" href="#psiquiatria"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4A3 3 0 0 0 6.6 6.2 3 3 0 0 0 4.5 11a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5 2.5 2.5 0 0 0 2.5-2V5.5A2 2 0 0 0 9.5 4zM14.5 4a3 3 0 0 1 2.9 2.2 3 3 0 0 1 2.1 4.8 3 3 0 0 1-1 5 3 3 0 0 1-4 3.5 2.5 2.5 0 0 1-2.5-2M8 9.5c1 0 2 .5 2 1.5M16 9.5c-1 0-2 .5-2 1.5M7.5 14.5c1 0 1.8-.3 2.5-1M16.5 14.5c-1 0-1.8-.3-2.5-1"></path></svg></span><span class="dd-text"><b>Psiquiatria</b><small>Um olhar completo para a sua saúde mental</small></span></a>
+            <a class="dd-item" role="menuitem" href="#impimais"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"></path></svg></span><span class="dd-text"><b>IMPI+</b><small>Habilidades para a vida — adolescentes e jovens</small></span></a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="#convenios">Convênios</a>
+        <a class="nav-link" href="#unidades">Unidades</a>
+
+        <!-- CTA só do card mobile (largura total) -->
+        <a class="btn btn-red nav-cta-mobile" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI.">Agendar</a>
+      </nav>
+
+      <!-- CTA do desktop (à direita) -->
+      <a class="btn btn-red header-cta" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI.">Agendar</a>
+
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================================================================
+         1 · Hero
+         ================================================================== -->
+    <section id="topo" class="hero">
+      <img class="hero-bg" src="assets/img/994a33b9b8f25d5f17804c5226ce0f3e.webp" alt="Fachada da sede do IMPI no Lago Sul, em Brasília" width="1280" height="854" fetchpriority="high">
+      <div class="hero-veil"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="lbl lbl-w">Instituto de Medicina e Psicologia Integradas</span>
+          <h1>Muito prazer,<br><span class="rd">somos o IMPI.</span></h1>
+          <p class="sub">Um lugar onde ciência, cuidado e acolhimento caminham juntos.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar acolhimento
+            </a>
+            <a class="btn btn-line" href="#areas">Conheça nossas áreas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de confiança -->
+    <div class="wrap trust">
+      <div class="card trust-grid">
+        <div class="trust-item"><b>Desde 1997</b><span>Cuidando de pessoas</span></div>
+        <div class="trust-item"><b>2 unidades</b><span>em Brasília</span></div>
+        <div class="trust-item"><b>Equipe</b><span>Multidisciplinar</span></div>
+        <div class="trust-item"><b>ISO 9001</b><span>+ GPTW</span></div>
+        <div class="trust-item"><b>+15</b><span>Convênios</span></div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         2 · Nossa história — linha do tempo vertical 1997 → Hoje
+         ================================================================== -->
+    <section id="historia" class="historia">
+      <div class="wrap">
+        <div class="hist-head reveal">
+          <div class="hist-head-l">
+            <span class="lbl">Nossa história</span>
+            <h2 class="h2">Uma história que começou <span class="r">com um propósito.</span></h2>
+          </div>
+          <p class="hist-head-txt">Em 1997, a Dra. Francisca Sampaio Leão deu início a uma história construída a partir de um propósito: cuidar de pessoas de forma integrada. Quase três décadas depois, o propósito segue o mesmo.</p>
+        </div>
+
+        <!-- Linha do tempo horizontal -->
+        <div class="hist-axis reveal">
+          <span class="hist-axis-year hist-axis-year--start">1997</span>
+          <span class="hist-axis-seg hist-axis-seg--red"></span>
+          <span class="hist-axis-mid">29 anos</span>
+          <span class="hist-axis-seg hist-axis-seg--navy"></span>
+          <span class="hist-axis-year hist-axis-year--end">Hoje</span>
+        </div>
+
+        <!-- Dois cards: imagem em cima, título e texto embaixo -->
+        <div class="hist-cards reveal-stagger">
+          <article class="hist-card">
+            <div class="hist-card-media"><img src="assets/img/303fdab62a21be1e6398b49a14e2eb82.webp" alt="Dra. Francisca Sampaio Leão, fundadora do IMPI" width="400" height="440" loading="lazy"></div>
+            <h3>O começo</h3>
+            <p class="txt">Uma trajetória marcada por dedicação, ciência e um olhar humano para o cuidado.</p>
+          </article>
+          <article class="hist-card">
+            <div class="hist-card-media"><img src="assets/img/real-hero-sede.webp" alt="Sede atual do IMPI no Lago Sul, vista aérea" width="1600" height="772" loading="lazy"></div>
+            <h3>Hoje</h3>
+            <p class="txt">Um instituto em constante evolução, ampliando possibilidades de cuidado para diferentes fases da vida.</p>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Faixa escura: Missão · Visão · Valores -->
+      <div class="hist-mvv">
+        <div class="wrap">
+          <div class="hist-mvv-grid reveal-stagger">
+            <div class="hist-mvv-item">
+              <div class="hist-mvv-head"><span class="hist-mvv-dot"></span><b>Missão</b></div>
+              <p>Promover o bem-estar do indivíduo com serviços personalizados e tecnologias inovadoras nas diversas áreas da saúde, à luz da compreensão integrada (mente-corpo-emoção) e do cuidado multidisciplinar.</p>
+            </div>
+            <div class="hist-mvv-item">
+              <div class="hist-mvv-head"><span class="hist-mvv-dot"></span><b>Visão</b></div>
+              <p>Ser um centro de excelência e referência nacional no atendimento multidisciplinar integrado em saúde mental.</p>
+            </div>
+            <div class="hist-mvv-item">
+              <div class="hist-mvv-head"><span class="hist-mvv-dot"></span><b>Valores</b></div>
+              <p>Humanização, credibilidade, respeito, integridade, competência, inovação e aprimoramento baseados em princípios éticos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Seções a construir (ordem final do checklist)
+         ================================================================== -->
+    <!-- ==================================================================
+         3 · Nossa estrutura + certificações
+         ================================================================== -->
+    <section id="estrutura" class="estrutura">
+      <div class="wrap">
+        <div class="estr-head reveal">
+          <div class="col">
+            <span class="lbl">Nossa estrutura</span>
+            <h2 class="h2">Nossa <span class="r">estrutura</span></h2>
+            <p class="lead">Um ambiente completo para acolher, avaliar e cuidar.</p>
+          </div>
+          <p class="txt">O IMPI conta com uma estrutura moderna, confortável e preparada para oferecer um atendimento integrado, com privacidade, segurança e tecnologia em todas as etapas do cuidado.</p>
+        </div>
+
+        <div class="estr-feats reveal-stagger">
+          <div class="estr-feat">
+            <div class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 12.5a1.8 1.8 0 0 1 3.5 0V15h11v-2.5a1.8 1.8 0 0 1 3.5 0V18H3zM5 18v2M19 18v2"></path></svg></div>
+            <span class="cap">Ambientes confortáveis</span>
+          </div>
+          <div class="estr-feat">
+            <div class="ic ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 15v2"></path></svg></div>
+            <span class="cap">Atendimento com privacidade</span>
+          </div>
+          <div class="estr-feat">
+            <div class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"></path></svg></div>
+            <span class="cap">Tecnologia e inovação</span>
+          </div>
+          <div class="estr-feat">
+            <div class="ic ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg></div>
+            <span class="cap">Espaços integrados</span>
+          </div>
+        </div>
+
+        <div class="estr-carousel reveal" role="region" aria-roledescription="carrossel" aria-label="Fotos da estrutura do IMPI">
+          <div class="estr-track" tabindex="0">
+            <figure class="estr-slide" role="group" aria-roledescription="slide" aria-label="1 de 5: Recepção"><img src="assets/img/real-estrutura-recepcao.webp" alt="Lounge de recepção do IMPI com claraboia de vidro, árvores internas e poltronas" loading="lazy"><figcaption>Recepção</figcaption></figure>
+            <figure class="estr-slide" role="group" aria-roledescription="slide" aria-label="2 de 5: Diretoria"><img src="assets/img/real-estrutura-diretoria.webp" alt="Sala da diretoria com mesa de mármore e poltronas de couro vermelho" loading="lazy"><figcaption>Diretoria</figcaption></figure>
+            <figure class="estr-slide" role="group" aria-roledescription="slide" aria-label="3 de 5: Consultório"><img src="assets/img/real-estrutura-consultorio-1.webp" alt="Consultório da unidade Águas Claras com sofá cinza e poltrona verde" loading="lazy"><figcaption>Consultório</figcaption></figure>
+            <figure class="estr-slide" role="group" aria-roledescription="slide" aria-label="4 de 5: Consultório"><img src="assets/img/real-estrutura-consultorio-2.webp" alt="Consultório com sofá cinza, mesa de madeira e jardim vertical" loading="lazy"><figcaption>Consultório</figcaption></figure>
+            <figure class="estr-slide" role="group" aria-roledescription="slide" aria-label="5 de 5: Espaço NUTEA"><img src="assets/img/real-estrutura-espaco-nutea.webp" alt="Área externa do Espaço NUTEA, com parquinho colorido sobre grama e a fachada azul do NUTEA ao fundo" width="1520" height="1140" loading="lazy"><figcaption>Espaço NUTEA</figcaption></figure>
+          </div>
+          <div class="estr-ctrl" hidden>
+            <button type="button" class="estr-btn estr-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+            <div class="estr-dots"></div>
+            <button type="button" class="estr-btn estr-next" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+          </div>
+        </div>
+
+        <p class="estr-tagline">Cuidar também está nos detalhes do <span class="r">nosso espaço.</span></p>
+
+        <div class="certs" id="certificacoes">
+          <span class="certs-label">Certificações</span>
+          <div class="certs-list">
+            <picture class="cert-badge"><source srcset="assets/img/cert-iso9001.webp" type="image/webp"><img src="assets/img/cert-iso9001.png" alt="Certificação ISO 9001:2015 de Qualidade e Excelência" loading="lazy" width="368" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-gptw.webp" type="image/webp"><img src="assets/img/cert-gptw.png" alt="Great Place To Work — Certificada 2025/2026" loading="lazy" width="190" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-intuix-cyber.webp" type="image/webp"><img src="assets/img/cert-intuix-cyber.png" alt="Intuix Cyber — Certificação de Cibersegurança" loading="lazy" width="320" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-intuix-safety.webp" type="image/webp"><img src="assets/img/cert-intuix-safety.png" alt="Intuix Safety — Certificação de Saúde e Segurança Ocupacional" loading="lazy" width="320" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-intuix-mulher.webp" type="image/webp"><img src="assets/img/cert-intuix-mulher.png" alt="Intuix Mulher — Certificação da Mulher" loading="lazy" width="320" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-intuix-consumidor.webp" type="image/webp"><img src="assets/img/cert-intuix-consumidor.png" alt="Intuix Consumidor — Certificação do Consumidor" loading="lazy" width="320" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-intuix-lgpd.webp" type="image/webp"><img src="assets/img/cert-intuix-lgpd.png" alt="Intuix LGPD — Lei Geral de Proteção de Dados" loading="lazy" width="320" height="320"></picture>
+            <picture class="cert-badge"><source srcset="assets/img/cert-intuix-clt.webp" type="image/webp"><img src="assets/img/cert-intuix-clt.png" alt="Intuix CLT — Compliance Trabalhista" loading="lazy" width="320" height="320"></picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4 · Nossas áreas
+         ================================================================== -->
+    <section id="areas" class="areas">
+      <div class="wrap">
+        <div class="areas-head reveal">
+          <div class="col">
+            <span class="lbl">Nossas áreas</span>
+            <h2 class="h2">Um cuidado para cada <span class="r">fase da vida.</span></h2>
+          </div>
+          <a class="btn btn-navy" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI.">Agendar acolhimento</a>
+        </div>
+
+        <div class="areas-grid reveal-stagger">
+          <a href="#nutea" class="card area-card">
+            <div class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h3.5v1.5a1.75 1.75 0 1 0 3.5 0V4H20v5h-1.5a1.75 1.75 0 1 0 0 3.5H20V20h-5v-1.5a1.75 1.75 0 1 0-3.5 0V20H4v-5h1.5a1.75 1.75 0 1 0 0-3.5H4V4z"></path></svg></div>
+            <span class="area-name">IMPI NUTEA</span>
+            <span class="small area-desc">Desenvolvimento de crianças e adolescentes neurodivergentes.</span>
+            <span class="area-more">Saiba mais →</span>
+          </a>
+          <a href="#hightech" class="card area-card">
+            <div class="ic ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5"></path></svg></div>
+            <span class="area-name">IMPI High Tech</span>
+            <span class="small area-desc">Tecnologia a favor do desenvolvimento.</span>
+            <span class="area-more">Saiba mais →</span>
+          </a>
+          <a href="#psicologia" class="card area-card">
+            <div class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"></path></svg></div>
+            <span class="area-name">Psicologia</span>
+            <span class="small area-desc">Atendimento infantil, adulto e geriátrico.</span>
+            <span class="area-more">Saiba mais →</span>
+          </a>
+          <a href="#psiquiatria" class="card area-card">
+            <div class="ic ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4A3 3 0 0 0 6.6 6.2 3 3 0 0 0 4.5 11a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5 2.5 2.5 0 0 0 2.5-2V5.5A2 2 0 0 0 9.5 4zM14.5 4a3 3 0 0 1 2.9 2.2 3 3 0 0 1 2.1 4.8 3 3 0 0 1-1 5 3 3 0 0 1-4 3.5 2.5 2.5 0 0 1-2.5-2M8 9.5c1 0 2 .5 2 1.5M16 9.5c-1 0-2 .5-2 1.5M7.5 14.5c1 0 1.8-.3 2.5-1M16.5 14.5c-1 0-1.8-.3-2.5-1"></path></svg></div>
+            <span class="area-name">Psiquiatria</span>
+            <span class="small area-desc">Um olhar completo para a sua saúde mental.</span>
+            <span class="area-more">Saiba mais →</span>
+          </a>
+          <a href="#impimais" class="card area-card">
+            <div class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"></path></svg></div>
+            <span class="area-name">IMPI+</span>
+            <span class="small area-desc">Desenvolvendo habilidades para a vida — adolescentes e jovens adultos.</span>
+            <span class="area-more">Saiba mais →</span>
+          </a>
+        </div>
+      </div>
+          <svg class="sec-wave sec-wave--flip" style="--wave:var(--azul)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+    </section>
+    <!-- ==================================================================
+         5 · IMPI NUTEA + terapias
+         ================================================================== -->
+    <section id="nutea">
+      <!-- Apresentação -->
+      <div class="nutea-intro">
+        <div class="wrap">
+          <div class="nutea-media reveal">
+            <div class="nutea-photo">
+              <img src="assets/img/real-nutea-sala-sensorial.webp" alt="Sala de integração sensorial do NUTEA, com balanços e redes suspensas, parede de escalada, piscina de bolinhas e tatames coloridos" width="1280" height="960" loading="lazy">
+            </div>
+            <div class="nutea-brand">
+              <p>11 terapias integradas, espaços sensoriais e uma equipe multidisciplinar dedicada a cada criança.</p>
+              <svg viewBox="0 0 120 60" aria-hidden="true" style="width:96px;height:48px">
+                <defs><linearGradient id="rainbow" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#E30613"></stop><stop offset=".2" stop-color="#F7941D"></stop><stop offset=".4" stop-color="#FFD200"></stop><stop offset=".6" stop-color="#39B54A"></stop><stop offset=".8" stop-color="#1C75BC"></stop><stop offset="1" stop-color="#8E44AD"></stop></linearGradient></defs>
+                <path d="M60 30 C 45 8, 12 8, 12 30 C 12 52, 45 52, 60 30 C 75 8, 108 8, 108 30 C 108 52, 75 52, 60 30 Z" fill="none" stroke="url(#rainbow)" stroke-width="9" stroke-linecap="round"></path>
+              </svg>
+              <span class="brandword">IMPI NUTEA</span>
+            </div>
+          </div>
+
+          <div class="nutea-copy reveal">
+            <span class="lbl lbl-w">Crianças e adolescentes neurodivergentes</span>
+            <h2 class="h2 w">Conheça o IMPI <span class="rd">NUTEA</span></h2>
+            <p class="txt">Um espaço dedicado ao desenvolvimento de crianças e adolescentes neurodivergentes. Cada criança tem seu próprio jeito de descobrir o mundo.</p>
+            <p class="lead w" style="font-weight:700">E cada conquista merece ser valorizada.</p>
+            <div class="nutea-divider"></div>
+            <div class="nutea-purpose">
+              <b>Cada espaço tem <span class="rd">um propósito.</span></b>
+              <p class="txt">Ambientes preparados para proporcionar experiências significativas, estimulando o desenvolvimento de crianças e adolescentes de forma acolhedora, segura e individualizada.</p>
+            </div>
+            <div class="nutea-seals">
+              <div class="nutea-seal"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span>Desenvolvimento integral</span></div>
+              <div class="nutea-seal"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span>Acolhimento em cada etapa</span></div>
+              <div class="nutea-seal"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span>Equipe multidisciplinar</span></div>
+              <div class="nutea-seal"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg></span><span>Possibilidades reais</span></div>
+            </div>
+            <div class="nutea-actions">
+              <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI%20NUTEA.">Agendar acolhimento</a>
+              <a class="btn btn-line" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20mais%20sobre%20o%20IMPI%20NUTEA.">Conheça mais</a>
+            </div>
+          </div>
+        </div>
+        <svg class="sec-wave sec-wave--flip" style="--wave:#fff" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+      </div>
+
+      <!-- Terapias do NUTEA -->
+      <div class="terapias">
+        <div class="wrap">
+          <div class="ter-head reveal">
+            <div class="col">
+              <span class="lbl">Terapias do NUTEA</span>
+              <h3 class="h2">Terapias que <span class="r">se complementam.</span></h3>
+            </div>
+            <p class="txt">Um conjunto de terapias para estimular o desenvolvimento de forma integral, respeitando as necessidades e potencialidades de cada criança e adolescente.</p>
+          </div>
+
+          <div class="ter-body-wrap">
+            <div class="ter-filters" role="group" aria-label="Filtrar terapias">
+              <button type="button" class="ter-filter is-active" data-group="all" aria-pressed="true">Todas</button>
+              <button type="button" class="ter-filter" data-group="comp" aria-pressed="false">Comportamento e social</button>
+              <button type="button" class="ter-filter" data-group="com" aria-pressed="false">Comunicação</button>
+              <button type="button" class="ter-filter" data-group="corpo" aria-pressed="false">Corpo e movimento</button>
+              <button type="button" class="ter-filter" data-group="apr" aria-pressed="false">Aprendizagem</button>
+            </div>
+
+            <div class="ter-layout">
+              <div class="ter-list" role="tablist" aria-label="Terapias do NUTEA" aria-orientation="vertical">
+                <button type="button" role="tab" class="ter-li is-active" data-ther="0" data-group="comp" aria-selected="true"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h3.5v1.5a1.75 1.75 0 1 0 3.5 0V4H20v5h-1.5a1.75 1.75 0 1 0 0 3.5H20V20h-5v-1.5a1.75 1.75 0 1 0-3.5 0V20H4v-5h1.5a1.75 1.75 0 1 0 0-3.5H4V4z"></path></svg></span><span>Psicologia ABA</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="1" data-group="apr" aria-selected="false"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"></path></svg></span><span>Psicopedagogia</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="2" data-group="corpo" aria-selected="false"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12.5V5.5a1.5 1.5 0 0 1 3 0v5M11.5 10V4a1.5 1.5 0 0 1 3 0v6M14.5 10.5V5.5a1.5 1.5 0 0 1 3 0v7M8.5 12.5v-2a1.5 1.5 0 0 0-3 0V15a6.5 6.5 0 0 0 6.5 6.5h1a5.5 5.5 0 0 0 5.5-5.5v-3.5"></path></svg></span><span>Terapia Ocupacional</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="3" data-group="corpo" aria-selected="false"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M9.5 5.5h5v3h-5zM7.5 8.5h9v4h-9zM5.5 12.5h13v5h-13zM4 20.5h16"></path></svg></span><span>Integração Sensorial de Ayres</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="4" data-group="corpo" aria-selected="false"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM6 20.5l3.2-5 3 2.2v3.8M9.2 15.5l2.3-6.5 3.5 3H18M11.5 9l-3.2 1.2-2 3"></path></svg></span><span>Psicomotricidade</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="5" data-group="corpo" aria-selected="false"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20zM9 12l2 2 4-4"></path></svg></span><span>Fisioterapia</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="6" data-group="comp" aria-selected="false"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 6"></path></svg></span><span>Habilidades Sociais</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="7" data-group="com" aria-selected="false"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16.5a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"></path></svg></span><span>Musicoterapia</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="8" data-group="corpo" aria-selected="false"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5C11 5.6 9 4.8 7 5.6c-3 1.2-3 5.6-1.2 9.4C7.4 18.4 9.6 20 12 19c2.4 1 4.6-.6 6.2-4 1.8-3.8 1.8-8.2-1.2-9.4-2-.8-4 0-5 1.9zM12 7.5c0-2 1-3.4 3-4"></path></svg></span><span>Terapia Alimentar</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="9" data-group="com" aria-selected="false"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"></path></svg></span><span>Fonoaudiologia</span></button>
+                <button type="button" role="tab" class="ter-li" data-ther="10" data-group="apr" aria-selected="false"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V9l7-5.5L19 9v12zM10 21v-6h4v6M3 21h18"></path></svg></span><span>Terapia de Cabine</span></button>
+              </div>
+
+              <div class="ter-panels" aria-live="polite">
+                <div class="ter-panel is-active" data-ther="0">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-03.webp" alt="Fachada da Sala de Terapia ABA do IMPI NUTEA" loading="lazy" style="object-position: 50% 27%"><span class="ter-num">01 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h3.5v1.5a1.75 1.75 0 1 0 3.5 0V4H20v5h-1.5a1.75 1.75 0 1 0 0 3.5H20V20h-5v-1.5a1.75 1.75 0 1 0-3.5 0V20H4v-5h1.5a1.75 1.75 0 1 0 0-3.5H4V4z"></path></svg></span><h4>Psicologia ABA</h4></div>
+                      <p class="txt">Intervenção individualizada que favorece a aprendizagem, a comunicação, a autonomia e o desenvolvimento de habilidades sociais e comportamentais.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">TEA, atrasos no desenvolvimento e dificuldades comportamentais e sociais.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20ABA%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="1">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-05.webp" alt="Crianças em atividade numa parede de painéis pedagógicos" loading="lazy"><span class="ter-num">02 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"></path></svg></span><h4>Psicopedagogia</h4></div>
+                      <p class="txt">Desenvolve estratégias personalizadas para superar dificuldades de aprendizagem e fortalecer habilidades cognitivas.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Dificuldades escolares, dislexia, discalculia e atrasos na alfabetização.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Psicopedagogia%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="2">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-terapia-ocupacional.webp" alt="Criança manipulando um painel de atividades de madeira com trincos, fechaduras, zíper e botões, usado na terapia ocupacional" loading="lazy" style="object-position: 50% 66%"><span class="ter-num">03 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12.5V5.5a1.5 1.5 0 0 1 3 0v5M11.5 10V4a1.5 1.5 0 0 1 3 0v6M14.5 10.5V5.5a1.5 1.5 0 0 1 3 0v7M8.5 12.5v-2a1.5 1.5 0 0 0-3 0V15a6.5 6.5 0 0 0 6.5 6.5h1a5.5 5.5 0 0 0 5.5-5.5v-3.5"></path></svg></span><h4>Terapia Ocupacional</h4></div>
+                      <p class="txt">Promove autonomia, funcionalidade e independência na realização das atividades cotidianas.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Dificuldades motoras, sensoriais e funcionais.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Terapia%20Ocupacional%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="3">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-01.webp" alt="Sala de integração sensorial com piscina de bolinhas e parede de escalada" loading="lazy"><span class="ter-num">04 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5M9.5 5.5h5v3h-5zM7.5 8.5h9v4h-9zM5.5 12.5h13v5h-13zM4 20.5h16"></path></svg></span><h4>Integração Sensorial de Ayres</h4></div>
+                      <p class="txt">Favorece a organização e o processamento dos estímulos sensoriais, proporcionando uma interação mais funcional com o ambiente.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Alterações sensoriais, hipersensibilidade e dificuldades de planejamento motor.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Integra%C3%A7%C3%A3o%20Sensorial%20de%20Ayres%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="4">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-02.webp" alt="Quadra de psicomotricidade com piso colorido e amarelinha" loading="lazy"><span class="ter-num">05 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM6 20.5l3.2-5 3 2.2v3.8M9.2 15.5l2.3-6.5 3.5 3H18M11.5 9l-3.2 1.2-2 3"></path></svg></span><h4>Psicomotricidade</h4></div>
+                      <p class="txt">Integra corpo, movimento, cognição e emoção para estimular o desenvolvimento global.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Dificuldades de coordenação, equilíbrio e consciência corporal.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Psicomotricidade%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="5">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-fisioterapia.webp" alt="Sala de fisioterapia do NUTEA com gaiola de exercícios, macacões e elásticos terapêuticos pendurados, rampas de espuma, tatame colorido e rolo" loading="lazy" style="object-position: 50% 23%"><span class="ter-num">06 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20zM9 12l2 2 4-4"></path></svg></span><h4>Fisioterapia</h4></div>
+                      <p class="txt">Estimula o desenvolvimento motor, a mobilidade, a força e a independência funcional.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Atrasos motores, hipotonia, alterações posturais e condições neuromotoras.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Fisioterapia%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="6">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-habilidades-sociais.webp" alt="Grupo de crianças em atividade de habilidades sociais no NUTEA, desenhando e montando trabalhos juntas em uma mesa vermelha, em sala decorada com instrumentos musicais" loading="lazy" style="object-position: 50% 42%"><span class="ter-num">07 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 6"></path></svg></span><h4>Habilidades Sociais</h4></div>
+                      <p class="txt">Desenvolve competências de comunicação, cooperação, expressão emocional e convivência.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Dificuldades de interação social, comunicação interpessoal e resolução de conflitos.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Habilidades%20Sociais%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="7">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-musicoterapia.webp" alt="Criança tocando um xilofone colorido com baqueta durante sessão de musicoterapia" loading="lazy" style="object-position: 50% 42%"><span class="ter-num">08 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16.5a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"></path></svg></span><h4>Musicoterapia</h4></div>
+                      <p class="txt">Utiliza a música como recurso terapêutico para estimular habilidades cognitivas, emocionais, comunicativas e motoras.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">TEA, atrasos no desenvolvimento e dificuldades de comunicação e expressão emocional.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Musicoterapia%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="8">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-terapia-alimentar.webp" alt="Mesa preparada para atividade de terapia alimentar: cartaz ilustrado com a receita de milkshake de morango com iogurte, tigela de morangos, copo de mixer e pote de iogurte" loading="lazy" style="object-position: 50% 45%"><span class="ter-num">09 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5C11 5.6 9 4.8 7 5.6c-3 1.2-3 5.6-1.2 9.4C7.4 18.4 9.6 20 12 19c2.4 1 4.6-.6 6.2-4 1.8-3.8 1.8-8.2-1.2-9.4-2-.8-4 0-5 1.9zM12 7.5c0-2 1-3.4 3-4"></path></svg></span><h4>Terapia Alimentar</h4></div>
+                      <p class="txt">Favorece a ampliação do repertório alimentar e a construção de uma relação positiva com os alimentos.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Seletividade alimentar, restrições de repertório e sensibilidades alimentares.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Terapia%20Alimentar%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="9">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-fonoaudiologia.webp" alt="Criança usando o computador em uma cabine de atendimento, acompanhada por um jovem, em sala com estações de trabalho, fones de ouvido e cadeiras vermelhas" loading="lazy" style="object-position: 30% 50%"><span class="ter-num">10 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"></path></svg></span><h4>Fonoaudiologia</h4></div>
+                      <p class="txt">Desenvolve habilidades de comunicação, linguagem, fala e funções orofaciais.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><p class="small">Atrasos na fala, dificuldades de comunicação, mastigação e deglutição.</p></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Fonoaudiologia%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="ter-panel" data-ther="10">
+                  <article class="card ter-card">
+                    <div class="ter-figure"><img src="assets/img/real-nutea-06.webp" alt="Cabine acústica do NUTEA com equipamentos para terapia de cabine" loading="lazy"><span class="ter-num">11 / 11</span></div>
+                    <div class="ter-content">
+                      <div class="ter-title"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V9l7-5.5L19 9v12zM10 21v-6h4v6M3 21h18"></path></svg></span><h4>Terapia de Cabine <span class="ter-sub">Treinamento Auditivo</span></h4></div>
+                      <p class="txt">Abordagem fonoaudiológica realizada em cabine acústica, que utiliza estímulos sonoros direcionados para aprimorar a capacidade do cérebro de interpretar, organizar e processar informações auditivas.</p>
+                      <div class="ter-indicada"><div class="head"><b>Indicado para</b></div><ul class="ter-ind-list"><li>Transtorno do Processamento Auditivo Central (TPAC)</li><li>Dificuldades de compreensão da fala em ambientes ruidosos</li><li>Dificuldades de discriminação e memória auditiva</li><li>Dificuldades de atenção auditiva</li><li>Dificuldades de aprendizagem associadas ao processamento auditivo</li></ul></div>
+                      <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Terapia%20de%20Cabine%20no%20IMPI%20NUTEA." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <svg class="sec-wave" style="--wave:var(--azul-escuro)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+      </div>
+
+    </section>
+    <!-- ==================================================================
+         6 · IMPI High Tech
+         ================================================================== -->
+    <section id="hightech" class="hightech">
+      <canvas class="ht-particles" aria-hidden="true"></canvas>
+      <svg class="ht-deco" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none">
+        <path d="M-20 160 C 220 60, 380 260, 620 160 S 1040 40, 1460 180" fill="none" stroke="#3E6FD8" stroke-opacity=".35" stroke-width="1.2"></path>
+        <path d="M-20 200 C 260 120, 420 300, 680 200 S 1100 90, 1460 230" fill="none" stroke="#E30613" stroke-opacity=".55" stroke-width="1.2"></path>
+        <path d="M-20 240 C 300 180, 460 330, 740 240 S 1140 140, 1460 280" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1"></path>
+      </svg>
+
+      <div class="wrap">
+        <div class="ht-hero reveal">
+          <div class="col">
+            <span class="lbl lbl-w">IMPI High Tech</span>
+            <h2 class="h2 w">Tecnologia <span class="rd">a favor do</span> desenvolvimento</h2>
+            <p class="txt">Recursos de última geração para potencializar resultados e oferecer um atendimento ainda mais completo, preciso e personalizado.</p>
+          </div>
+          <div class="ht-img ht-video">
+            <video class="ht-video-el" muted loop playsinline preload="none" poster="assets/img/hightech-tour-poster.webp" aria-label="Vídeo: passeio pelo IMPI High Tech, com o corredor de painel em neon, as salas de atendimento e a sala da diretoria">
+              <source data-src="assets/video/hightech-tour.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="ht-video-btn" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg><span>Pausar vídeo</span></button>
+          </div>
+        </div>
+
+        <div class="ht-pillars reveal">
+          <div class="ht-pillar"><span class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg></span><span>Avaliação de precisão</span></div>
+          <div class="ht-pillar"><span class="ic ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg></span><span>Tratamentos mais eficazes</span></div>
+          <div class="ht-pillar"><span class="ic ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-7M3 20.5h18"></path></svg></span><span>Acompanhamento de resultados</span></div>
+          <div class="ht-pillar"><span class="ic ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg></span><span>Inovação no cuidado</span></div>
+        </div>
+
+        <div class="ht-recursos reveal">
+          <svg class="ht-wave ht-wave-top" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 240 22, 420 26, 640 38 S 1040 40, 1240 22 S 1400 14, 1440 14 V64 H0 Z"></path></svg>
+          <h3>Diferentes recursos, <span class="rd">novas possibilidades de cuidado</span></h3>
+          <p class="ht-hint">Use as setas para conhecer cada avaliação e cada tratamento</p>
+          <div class="htx">
+            <div class="htx-col htx-col--aval">
+              <h4 class="htx-ctitle">Avaliações</h4>
+              <div class="htx-panels">
+<div class="htx-panel is-active" data-i="0">
+              <div class="htx-media htx-media--viz"><canvas class="vz-brain3d" data-mode="net" aria-hidden="true"></canvas><svg class="vz vz-neuro" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g></svg><span class="htx-count">01 / 05</span></div>
+              <div class="htx-side htx-info">
+                <h4><span>Avaliação </span><span class="rd">Neuropsicológica</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Investiga o funcionamento cognitivo, emocional e comportamental, auxiliando no esclarecimento diagnóstico.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Avalia%C3%A7%C3%A3o%20Neuropsicol%C3%B3gica%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Entrevistas clínicas, testes neuropsicológicos, observação comportamental e devolutiva especializada.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="1">
+              <div class="htx-media htx-media--viz"><canvas class="vz-radar" aria-hidden="true"></canvas><svg class="vz vz-psico" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g></svg><span class="htx-count">02 / 05</span></div>
+              <div class="htx-side htx-info">
+                <h4><span>Avaliação </span><span class="rd">Psicológica</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Investiga aspectos emocionais, comportamentais, cognitivos e da personalidade.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Avalia%C3%A7%C3%A3o%20Psicol%C3%B3gica%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Entrevistas, observações clínicas e aplicação de instrumentos psicológicos específicos.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="2">
+              <div class="htx-media htx-media--viz"><canvas class="vz-voc" aria-hidden="true"></canvas><svg class="vz vz-voca" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g></svg><span class="htx-count">03 / 05</span></div>
+              <div class="htx-side htx-info">
+                <h4><span>Avaliação </span><span class="rd">Vocacional</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Identifica interesses, habilidades e potencialidades para orientar escolhas acadêmicas e profissionais.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Avalia%C3%A7%C3%A3o%20Vocacional%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Entrevistas, instrumentos psicológicos e atividades de autoconhecimento.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="3">
+              <div class="htx-media htx-media--viz"><canvas class="vz-brain3d" data-mode="scan" aria-hidden="true"></canvas><svg class="vz vz-check-up" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g><path class="vz-corner" d="M170 70 h-30 v30"></path><path class="vz-corner" d="M470 70 h30 v30"></path><path class="vz-corner" d="M170 350 h-30 v-30"></path><path class="vz-corner" d="M470 350 h30 v-30"></path></svg><span class="htx-count">04 / 05</span></div>
+              <div class="htx-side htx-info">
+                <h4><span>Check-up </span><span class="rd">Cerebral</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Avaliação especializada da saúde cerebral e do desempenho cognitivo.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Check-up%20Cerebral%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Investigação do histórico individual e utilização de recursos de avaliação do funcionamento cerebral e cognitivo.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="4">
+              <div class="htx-media htx-media--viz"><canvas class="vz-brain3d" data-mode="heat" aria-hidden="true"></canvas><svg class="vz vz-neurofunc" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vz-scale"><stop offset="0" stop-color="#7FB2FF"></stop><stop offset=".5" stop-color="#F7941D"></stop><stop offset="1" stop-color="#FF3D47"></stop></linearGradient></defs><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g><text class="vz-lbl" x="250" y="352" text-anchor="end">BAIXA</text><rect x="262" y="344" width="116" height="8" rx="4" fill="url(#vz-scale)"></rect><text class="vz-lbl" x="390" y="352">ALTA</text></svg><span class="htx-count">05 / 05</span></div>
+              <div class="htx-side htx-info">
+                <h4><span>Exame </span><span class="rd">Neurofuncional</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Investiga aspectos do funcionamento cerebral, fornecendo informações complementares para o direcionamento clínico.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Exame%20Neurofuncional%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Recursos de avaliação neurofuncional registram informações sobre a atividade cerebral para interpretação especializada.</p></div>
+              </div>
+            </div>
+              </div>
+              <div class="htx-nav" hidden>
+                <button type="button" class="htx-arrow htx-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Anterior</span></button>
+                <button type="button" class="htx-arrow htx-next"><span>Próximo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+              </div>
+            </div>
+            <div class="htx-col htx-col--trat">
+              <h4 class="htx-ctitle">Tratamentos</h4>
+              <div class="htx-panels">
+<div class="htx-panel is-active" data-i="5">
+              <div class="htx-media htx-media--viz"><svg class="vz vz-nfb" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g>
+                <rect class="vz-band" x="0" y="180" width="640" height="60"></rect>
+                <g class="vz-scroll"><path class="vz-wave vz-w1" d="M0,136.5 L8,144.0 L16,144.9 L24,142.9 L32,143.2 L40,147.8 L48,153.7 L56,155.2 L64,148.9 L72,136.4 L80,123.5 L88,116.0 L96,115.1 L104,117.1 L112,116.8 L120,112.2 L128,106.3 L136,104.8 L144,111.1 L152,123.6 L160,136.5 L168,144.0 L176,144.9 L184,142.9 L192,143.2 L200,147.8 L208,153.7 L216,155.2 L224,148.9 L232,136.4 L240,123.5 L248,116.0 L256,115.1 L264,117.1 L272,116.8 L280,112.2 L288,106.3 L296,104.8 L304,111.1 L312,123.6 L320,136.5 L328,144.0 L336,144.9 L344,142.9 L352,143.2 L360,147.8 L368,153.7 L376,155.2 L384,148.9 L392,136.4 L400,123.5 L408,116.0 L416,115.1 L424,117.1 L432,116.8 L440,112.2 L448,106.3 L456,104.8 L464,111.1 L472,123.6 L480,136.5 L488,144.0 L496,144.9 L504,142.9 L512,143.2 L520,147.8 L528,153.7 L536,155.2 L544,148.9 L552,136.4 L560,123.5 L568,116.0 L576,115.1 L584,117.1 L592,116.8 L600,112.2 L608,106.3 L616,104.8 L624,111.1 L632,123.6 L640,136.5 L648,144.0 L656,144.9 L664,142.9 L672,143.2 L680,147.8 L688,153.7 L696,155.2 L704,148.9 L712,136.4 L720,123.5 L728,116.0 L736,115.1 L744,117.1 L752,116.8 L760,112.2 L768,106.3 L776,104.8 L784,111.1 L792,123.6 L800,136.5 L808,144.0 L816,144.9 L824,142.9 L832,143.2 L840,147.8 L848,153.7 L856,155.2 L864,148.9 L872,136.4 L880,123.5 L888,116.0 L896,115.1 L904,117.1 L912,116.8 L920,112.2 L928,106.3 L936,104.8 L944,111.1 L952,123.6 L960,136.5 L968,144.0 L976,144.9 L984,142.9 L992,143.2 L1000,147.8 L1008,153.7 L1016,155.2 L1024,148.9 L1032,136.4 L1040,123.5 L1048,116.0 L1056,115.1 L1064,117.1 L1072,116.8 L1080,112.2 L1088,106.3 L1096,104.8 L1104,111.1 L1112,123.6 L1120,136.5 L1128,144.0 L1136,144.9 L1144,142.9 L1152,143.2 L1160,147.8 L1168,153.7 L1176,155.2 L1184,148.9 L1192,136.4 L1200,123.5 L1208,116.0 L1216,115.1 L1224,117.1 L1232,116.8 L1240,112.2 L1248,106.3 L1256,104.8 L1264,111.1 L1272,123.6 L1280,136.5" style="--t:10s"></path><path class="vz-wave vz-w2 vz-w--r" d="M0,216.3 L8,228.6 L16,229.5 L24,233.2 L32,241.3 L40,238.5 L48,218.8 L56,197.8 L64,190.5 L72,190.1 L80,184.1 L88,177.7 L96,186.6 L104,209.1 L112,226.3 L120,229.6 L128,231.0 L136,238.9 L144,241.5 L152,226.6 L160,203.7 L168,191.4 L176,190.5 L184,186.8 L192,178.7 L200,181.5 L208,201.2 L216,222.2 L224,229.5 L232,229.9 L240,235.9 L248,242.3 L256,233.4 L264,210.9 L272,193.7 L280,190.4 L288,189.0 L296,181.1 L304,178.5 L312,193.4 L320,216.3 L328,228.6 L336,229.5 L344,233.2 L352,241.3 L360,238.5 L368,218.8 L376,197.8 L384,190.5 L392,190.1 L400,184.0 L408,177.7 L416,186.6 L424,209.1 L432,226.3 L440,229.6 L448,231.0 L456,238.9 L464,241.5 L472,226.6 L480,203.7 L488,191.4 L496,190.5 L504,186.8 L512,178.7 L520,181.5 L528,201.2 L536,222.2 L544,229.5 L552,229.9 L560,236.0 L568,242.3 L576,233.4 L584,210.9 L592,193.7 L600,190.4 L608,189.0 L616,181.1 L624,178.5 L632,193.4 L640,216.3 L648,228.6 L656,229.5 L664,233.2 L672,241.3 L680,238.5 L688,218.8 L696,197.8 L704,190.5 L712,190.1 L720,184.0 L728,177.7 L736,186.6 L744,209.1 L752,226.3 L760,229.6 L768,231.0 L776,238.9 L784,241.5 L792,226.6 L800,203.7 L808,191.4 L816,190.5 L824,186.8 L832,178.7 L840,181.5 L848,201.2 L856,222.2 L864,229.5 L872,229.9 L880,236.0 L888,242.3 L896,233.4 L904,210.9 L912,193.7 L920,190.4 L928,189.0 L936,181.1 L944,178.5 L952,193.4 L960,216.3 L968,228.6 L976,229.5 L984,233.2 L992,241.3 L1000,238.5 L1008,218.8 L1016,197.8 L1024,190.5 L1032,190.1 L1040,184.0 L1048,177.7 L1056,186.6 L1064,209.1 L1072,226.3 L1080,229.6 L1088,231.0 L1096,238.9 L1104,241.5 L1112,226.6 L1120,203.7 L1128,191.4 L1136,190.5 L1144,186.8 L1152,178.7 L1160,181.5 L1168,201.2 L1176,222.2 L1184,229.5 L1192,229.9 L1200,236.0 L1208,242.3 L1216,233.4 L1224,210.9 L1232,193.7 L1240,190.4 L1248,189.0 L1256,181.1 L1264,178.5 L1272,193.4 L1280,216.3" style="--t:7s"></path><path class="vz-wave vz-w3" d="M0,296.1 L8,301.2 L16,298.0 L24,307.8 L32,305.0 L40,283.9 L48,278.8 L56,282.0 L64,272.2 L72,275.0 L80,296.1 L88,301.2 L96,298.0 L104,307.8 L112,305.0 L120,283.9 L128,278.8 L136,282.0 L144,272.2 L152,275.0 L160,296.1 L168,301.2 L176,298.0 L184,307.8 L192,305.0 L200,283.9 L208,278.8 L216,282.0 L224,272.2 L232,275.0 L240,296.1 L248,301.2 L256,298.0 L264,307.8 L272,305.0 L280,283.9 L288,278.8 L296,282.0 L304,272.2 L312,275.0 L320,296.1 L328,301.2 L336,298.0 L344,307.8 L352,305.0 L360,283.9 L368,278.8 L376,282.0 L384,272.2 L392,275.0 L400,296.1 L408,301.2 L416,298.0 L424,307.8 L432,305.0 L440,283.9 L448,278.8 L456,282.0 L464,272.2 L472,275.0 L480,296.1 L488,301.2 L496,298.0 L504,307.8 L512,305.0 L520,283.9 L528,278.8 L536,282.0 L544,272.2 L552,275.0 L560,296.1 L568,301.2 L576,298.0 L584,307.8 L592,305.0 L600,283.9 L608,278.8 L616,282.0 L624,272.2 L632,275.0 L640,296.1 L648,301.2 L656,298.0 L664,307.8 L672,305.0 L680,283.9 L688,278.8 L696,282.0 L704,272.2 L712,275.0 L720,296.1 L728,301.2 L736,298.0 L744,307.8 L752,305.0 L760,283.9 L768,278.8 L776,282.0 L784,272.2 L792,275.0 L800,296.1 L808,301.2 L816,298.0 L824,307.8 L832,305.0 L840,283.9 L848,278.8 L856,282.0 L864,272.2 L872,275.0 L880,296.1 L888,301.2 L896,298.0 L904,307.8 L912,305.0 L920,283.9 L928,278.8 L936,282.0 L944,272.2 L952,275.0 L960,296.1 L968,301.2 L976,298.0 L984,307.8 L992,305.0 L1000,283.9 L1008,278.8 L1016,282.0 L1024,272.2 L1032,275.0 L1040,296.1 L1048,301.2 L1056,298.0 L1064,307.8 L1072,305.0 L1080,283.9 L1088,278.8 L1096,282.0 L1104,272.2 L1112,275.0 L1120,296.1 L1128,301.2 L1136,298.0 L1144,307.8 L1152,305.0 L1160,283.9 L1168,278.8 L1176,282.0 L1184,272.2 L1192,275.0 L1200,296.1 L1208,301.2 L1216,298.0 L1224,307.8 L1232,305.0 L1240,283.9 L1248,278.8 L1256,282.0 L1264,272.2 L1272,275.0 L1280,296.1" style="--t:5s"></path></g>
+                <text class="vz-lbl" x="24" y="100">CANAL 1</text><text class="vz-lbl" x="24" y="180">CANAL 2</text><text class="vz-lbl" x="24" y="260">CANAL 3</text>
+                <line class="vz-cursor" x1="470" y1="70" x2="470" y2="340"></line>
+                <circle class="vz-cursor-dot" cx="470" cy="210" r="7"></circle>
+              <g class="vz-meter"><rect class="vz-meter-bg" x="540" y="100" width="76" height="232" rx="14"></rect><text class="vz-lbl" x="578" y="126" text-anchor="middle">FOCO</text><rect class="vz-meter-track" x="566" y="142" width="24" height="150" rx="12"></rect><rect class="vz-meter-fill" x="566" y="142" width="24" height="150" rx="12"></rect><line class="vz-meter-goal" x1="558" y1="172" x2="598" y2="172"></line><g class="vz-meter-ok"><rect x="548" y="302" width="60" height="20" rx="10"></rect><text x="578" y="316" text-anchor="middle">NO ALVO</text></g></g></svg><span class="htx-count">01 / 04</span></div>
+              <div class="htx-side htx-info">
+                <h4><span class="rd">Neurofeedback</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Técnica não invasiva de treinamento cerebral voltada ao desenvolvimento da autorregulação neural.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Neurofeedback%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Sensores captam a atividade elétrica cerebral e fornecem estímulos visuais ou auditivos durante o treinamento.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="6">
+              <div class="htx-media htx-media--viz"><svg class="vz vz-bio" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g>
+                <g class="vz-ecg-scroll"><path class="vz-ecg" d="M0,230 L40,230 L52,224 L62,230 L78,230 L86,240 L96,152 L108,260 L118,230 L140,230 L160,216 L182,230 L200,230 L200,230 L240,230 L252,224 L262,230 L278,230 L286,240 L296,152 L308,260 L318,230 L340,230 L360,216 L382,230 L400,230 L400,230 L440,230 L452,224 L462,230 L478,230 L486,240 L496,152 L508,260 L518,230 L540,230 L560,216 L582,230 L600,230 L600,230 L640,230 L652,224 L662,230 L678,230 L686,240 L696,152 L708,260 L718,230 L740,230 L760,216 L782,230 L800,230 L800,230 L840,230 L852,224 L862,230 L878,230 L886,240 L896,152 L908,260 L918,230 L940,230 L960,216 L982,230 L1000,230 L1000,230 L1040,230 L1052,224 L1062,230 L1078,230 L1086,240 L1096,152 L1108,260 L1118,230 L1140,230 L1160,216 L1182,230 L1200,230 L1200,230 L1240,230 L1252,224 L1262,230 L1278,230 L1286,240 L1296,152 L1308,260 L1318,230 L1340,230 L1360,216 L1382,230 L1400,230"></path></g>
+                <g class="vz-heart" transform="translate(320 118)">
+                  <circle class="vz-ring" r="34"></circle>
+                  <circle class="vz-ring vz-ring--2" r="34"></circle>
+                  <path class="vz-heart-shape" d="M0 21 C-22 7 -26 -11 -14 -17 C-6 -21 0 -15 0 -9 C0 -15 6 -21 14 -17 C26 -11 22 7 0 21 Z"></path>
+                </g>
+                <g class="vz-bio-stats"><text class="vz-stat" x="180" y="318" text-anchor="middle"><tspan data-v="bpm">72</tspan><tspan class="vz-unit"> bpm</tspan></text><text class="vz-lbl" x="180" y="342" text-anchor="middle">FREQUÊNCIA</text><text class="vz-stat" x="320" y="318" text-anchor="middle"><tspan data-v="rpm">14</tspan><tspan class="vz-unit"> rpm</tspan></text><text class="vz-lbl" x="320" y="342" text-anchor="middle">RESPIRAÇÃO</text><text class="vz-stat" x="460" y="318" text-anchor="middle"><tspan data-v="ten">BAIXA</tspan></text><text class="vz-lbl" x="460" y="342" text-anchor="middle">TENSÃO</text><line class="vz-stat-sep" x1="250" y1="296" x2="250" y2="346"></line><line class="vz-stat-sep" x1="390" y1="296" x2="390" y2="346"></line></g>
+              </svg><span class="htx-count">02 / 04</span></div>
+              <div class="htx-side htx-info">
+                <h4><span class="rd">Biofeedback</span></h4>
+                <div class="htx-desc">
+                  <p class="small">Tecnologia que auxilia no desenvolvimento da autorregulação corporal e no manejo do estresse e da ansiedade.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Biofeedback%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Sensores monitoram respostas fisiológicas em tempo real, orientando o treinamento de autorregulação.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="7">
+              <div class="htx-media htx-media--viz"><canvas class="vz-brain3d" data-mode="tms" aria-hidden="true"></canvas><svg class="vz vz-tms" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g></svg><span class="htx-count">03 / 04</span></div>
+              <div class="htx-side htx-info">
+                <h4><span class="rd">TMS</span></h4>
+                <div class="htx-desc">
+                  <span class="hp-sub">Estimulação Magnética Transcraniana (EMT)</span>
+                  <p class="small">Tecnologia não invasiva de neuromodulação que utiliza pulsos magnéticos para estimular regiões cerebrais específicas.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20TMS%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Uma bobina posicionada sobre o couro cabeludo emite pulsos magnéticos conforme protocolo médico individualizado.</p></div>
+              </div>
+            </div>
+<div class="htx-panel" data-i="8">
+              <div class="htx-media htx-media--viz"><canvas class="vz-brain3d" data-mode="tdcs" aria-hidden="true"></canvas><svg class="vz vz-tdcs" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="vz-grid"><line x1="40" y1="0" x2="40" y2="400"></line><line x1="80" y1="0" x2="80" y2="400"></line><line x1="120" y1="0" x2="120" y2="400"></line><line x1="160" y1="0" x2="160" y2="400"></line><line x1="200" y1="0" x2="200" y2="400"></line><line x1="240" y1="0" x2="240" y2="400"></line><line x1="280" y1="0" x2="280" y2="400"></line><line x1="320" y1="0" x2="320" y2="400"></line><line x1="360" y1="0" x2="360" y2="400"></line><line x1="400" y1="0" x2="400" y2="400"></line><line x1="440" y1="0" x2="440" y2="400"></line><line x1="480" y1="0" x2="480" y2="400"></line><line x1="520" y1="0" x2="520" y2="400"></line><line x1="560" y1="0" x2="560" y2="400"></line><line x1="600" y1="0" x2="600" y2="400"></line><line x1="0" y1="40" x2="640" y2="40"></line><line x1="0" y1="80" x2="640" y2="80"></line><line x1="0" y1="120" x2="640" y2="120"></line><line x1="0" y1="160" x2="640" y2="160"></line><line x1="0" y1="200" x2="640" y2="200"></line><line x1="0" y1="240" x2="640" y2="240"></line><line x1="0" y1="280" x2="640" y2="280"></line><line x1="0" y1="320" x2="640" y2="320"></line><line x1="0" y1="360" x2="640" y2="360"></line></g></svg><span class="htx-count">04 / 04</span></div>
+              <div class="htx-side htx-info">
+                <h4><span class="rd">tDCS</span></h4>
+                <div class="htx-desc">
+                  <span class="hp-sub">Estimulação Transcraniana por Corrente Contínua</span>
+                  <p class="small">Técnica não invasiva que utiliza correntes elétricas de baixa intensidade para modular a excitabilidade cerebral.</p>
+                  <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20tDCS%20no%20IMPI%20High%20Tech."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar avaliação</a>
+                </div>
+              </div>
+              <div class="htx-side htx-how">
+                <div class="hp-how"><div class="head"><b>Como funciona?</b></div><p class="hp-how-txt">Eletrodos posicionados sobre o couro cabeludo aplicam correntes controladas, conforme indicação clínica.</p></div>
+              </div>
+            </div>
+              </div>
+              <div class="htx-nav" hidden>
+                <button type="button" class="htx-arrow htx-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Anterior</span></button>
+                <button type="button" class="htx-arrow htx-next"><span>Próximo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ht-close reveal">
+          <p class="big">O futuro do cuidado <span class="rd">já faz parte do IMPI.</span></p>
+          <p class="kw">AVALIAÇÃO • INTERVENÇÃO • ACOMPANHAMENTO • TECNOLOGIA • RESULTADOS REAIS</p>
+          <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20IMPI%20High%20Tech.">Conheça o High Tech</a>
+        </div>
+      </div>
+    </section>
+    <!-- ==================================================================
+         7 · Psicologia  (ícones azuis; faixa "Escuta ativa…" removida)
+         ================================================================== -->
+    <section id="psicologia" class="svc svc--light">
+      <svg class="svc-deco" aria-hidden="true" viewBox="0 0 600 600" style="right:-260px;top:-300px"><circle cx="300" cy="300" r="290" fill="none" stroke="#E30613" stroke-opacity=".6" stroke-width="1.5"></circle><circle cx="300" cy="300" r="250" fill="none" stroke="#002A63" stroke-opacity=".18" stroke-width="1"></circle></svg>
+      <div class="wrap">
+        <div class="svc-grid svc-grid--img-left">
+          <div class="svc-media reveal">
+            <img src="assets/img/real-psicologia.webp" alt="Consultório de psicologia do IMPI, acolhedor, com poltrona de leitura, sofá e estante de livros" loading="lazy">
+            <span class="svc-badge">Infantil, adulto e geriátrico</span>
+          </div>
+          <div class="svc-body reveal">
+            <span class="lbl">Psicologia</span>
+            <h2 class="h2s">Tem coisas que a gente não consegue resolver sozinho. <span class="r">E tudo bem!</span></h2>
+            <p class="txt">A psicologia oferece um espaço seguro para acolher emoções, compreender desafios e construir novos caminhos.</p>
+            <div class="svc-block">
+              <span class="svc-sub">Como a <span class="r">psicologia</span> pode ajudar?</span>
+              <div class="cond-grid reveal-cards">
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4A3 3 0 0 0 6.6 6.2 3 3 0 0 0 4.5 11a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5 2.5 2.5 0 0 0 2.5-2V5.5A2 2 0 0 0 9.5 4zM14.5 4a3 3 0 0 1 2.9 2.2 3 3 0 0 1 2.1 4.8 3 3 0 0 1-1 5 3 3 0 0 1-4 3.5 2.5 2.5 0 0 1-2.5-2M8 9.5c1 0 2 .5 2 1.5M16 9.5c-1 0-2 .5-2 1.5M7.5 14.5c1 0 1.8-.3 2.5-1M16.5 14.5c-1 0-1.8-.3-2.5-1"></path></svg></span><span class="label">Ansiedade</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 7a4.5 4.5 0 0 1 .5 9zM9 19l-1 2M13 19l-1 2M17 19l-1 2"></path></svg></span><span class="label">Depressão</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"></path></svg></span><span class="label">Estresse</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"></path></svg></span><span class="label">Medos e fobias</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20zM6 12h3l1.5-2.5 2 4.5 1.5-2h4"></path></svg></span><span class="label">Síndrome do pânico</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM5 20a7 7 0 0 1 14 0"></path></svg></span><span class="label">TDAH</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 6"></path></svg></span><span class="label">Bullying</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"></path></svg></span><span class="label">Terapia individual</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3.5 3.5 0 0 0-3.5 3.5c0 3 3.5 6 3.5 6s3.5-3 3.5-6A3.5 3.5 0 0 0 12 3zM9.5 10.5L5.5 20l3-1 1.5 2.5 2-6.5M14.5 10.5l4 9.5-3-1-1.5 2.5-2-6.5"></path></svg></span><span class="label">Luto</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"></path></svg></span><span class="label">Terapia de casal</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"></path></svg></span><span class="label">Terapia familiar</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-4 0-8-2-9-6 3-1 6 0 9 3 3-3 6-4 9-3-1 4-5 6-9 6zM12 16c-2-2-3-5-3-8 1 0 2.5 1 3 2 .5-1 2-2 3-2 0 3-1 6-3 8z"></path></svg></span><span class="label">Autoestima</span></div>
+              </div>
+            </div>
+            <div class="svc-cta">
+              <span class="cta-line">Cuidar de si também é <span class="r">um começo.</span></span>
+              <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20de%20Psicologia%20no%20IMPI.">Quero agendar!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+          <svg class="sec-wave" style="--wave:var(--azul)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+    </section>
+
+    <!-- ==================================================================
+         8 · Psiquiatria  (ícones vermelhos; fundo azul)
+         ================================================================== -->
+    <section id="psiquiatria" class="svc svc--dark">
+      <svg class="svc-deco" aria-hidden="true" viewBox="0 0 600 600" style="left:-260px;bottom:-300px"><circle cx="300" cy="300" r="290" fill="none" stroke="#E30613" stroke-opacity=".6" stroke-width="1.5"></circle><circle cx="300" cy="300" r="250" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1"></circle></svg>
+      <div class="wrap">
+        <div class="svc-grid svc-grid--img-right">
+          <div class="svc-body reveal">
+            <span class="lbl lbl-w">Psiquiatria</span>
+            <h2 class="h2s w">Sua saúde mental também <span class="rd">merece atenção.</span></h2>
+            <p class="txt" style="color:#D9E2F0">Compreender o que você sente é um passo importante para encontrar o cuidado adequado. No IMPI, a psiquiatria atua de forma integrada, com avaliação cuidadosa, escuta qualificada e um plano de tratamento individualizado.</p>
+            <div class="svc-block">
+              <span class="svc-sub">Como a <span class="rd">psiquiatria</span> pode ajudar?</span>
+              <div class="cond-grid reveal-cards">
+                <div class="cond-card"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6v3H9zM7 5H5v16h14V5h-2M9 13l2 2 4-4"></path></svg></span><span class="label">Avaliação especializada</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"></path></svg></span><span class="label">Cuidado individualizado</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"></path></svg></span><span class="label">Acompanhamento contínuo</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 6"></path></svg></span><span class="label">Integração com outras áreas da saúde</span></div>
+              </div>
+            </div>
+            <div class="cond-cat">
+              <span class="cat-label">Condições atendidas</span>
+              <p class="small cat-text">Ataque de pânico · Dependência química · Esquizofrenia · Fobia social · Psiquiatria clínica · Transtorno depressivo · TEPT · Transtorno bipolar · TAG</p>
+            </div>
+            <div class="svc-cta">
+              <span class="cta-line">Mais equilíbrio <span class="rd">para a sua vida.</span></span>
+              <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20de%20Psiquiatria%20no%20IMPI.">Quero agendar!</a>
+            </div>
+          </div>
+          <div class="svc-media reveal">
+            <img src="assets/img/real-psiquiatria.webp" alt="Consultório de psiquiatria do IMPI com duas poltronas vermelhas e mesa de madeira" loading="lazy">
+            <span class="svc-badge">Infantil, adulto e geriátrico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         9 · IMPI+  (ícones azuis)
+         ================================================================== -->
+    <section id="impimais" class="svc svc--light">
+      <svg class="sec-wave sec-wave--top" style="--wave:#001B47" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+      <div class="sec-wave-deco" aria-hidden="true"><svg class="svc-deco" aria-hidden="true" viewBox="0 0 600 600" style="left:-260px;top:-300px"><circle cx="300" cy="300" r="290" fill="none" stroke="#E30613" stroke-opacity=".6" stroke-width="1.5"></circle><circle cx="300" cy="300" r="250" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1"></circle></svg></div>
+      <svg class="svc-deco" aria-hidden="true" viewBox="0 0 600 600" style="right:-260px;top:-300px"><circle cx="300" cy="300" r="290" fill="none" stroke="#E30613" stroke-opacity=".6" stroke-width="1.5"></circle><circle cx="300" cy="300" r="250" fill="none" stroke="#002A63" stroke-opacity=".18" stroke-width="1"></circle></svg>
+      <div class="wrap">
+        <div class="svc-grid svc-grid--img-left">
+          <div class="svc-media reveal">
+            <img src="assets/img/real-impimais.webp" alt="Espaço de vida prática do IMPI+: copa-cozinha para treino de autonomia" loading="lazy" style="object-position:center 40%">
+            <span class="svc-badge">Adolescentes e jovens adultos</span>
+          </div>
+          <div class="svc-body reveal">
+            <span class="lbl">IMPI+</span>
+            <h2 class="h2s">Desenvolvendo habilidades <span class="r">para a vida.</span></h2>
+            <p class="txt">Um espaço pensado para adolescentes e jovens adultos, com o objetivo de estimular autonomia, independência e habilidades sociais, de forma prática, acolhedora e conectada aos desafios da vida real. Cada pessoa tem seu próprio caminho. <strong style="color:#002A63">Aqui, cada conquista ajuda a construir o próximo passo.</strong></p>
+            <div class="svc-block">
+              <span class="svc-sub">Aprender também acontece <span class="r">vivendo.</span></span>
+              <div class="cond-grid reveal-cards">
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"></path></svg></span><span class="label">Autonomia e vida independente</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 6"></path></svg></span><span class="label">Habilidades sociais e relações interpessoais</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"></path></svg></span><span class="label">Organização, estudos e aprendizagem</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2"></path></svg></span><span class="label">Gestão do tempo</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"></path></svg></span><span class="label">Preparação para o mercado de trabalho</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></span><span class="label">Lazer, cultura e novas experiências</span></div>
+                <div class="cond-card"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span><span class="label">Projeto de vida e construção de metas</span></div>
+              </div>
+            </div>
+            <div class="svc-cta">
+              <span class="cta-line">Conheça o <span class="r">IMPI+</span></span>
+              <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20IMPI%2B.">Quero saber mais</a>
+            </div>
+          </div>
+        </div>
+      </div>
+          <svg class="sec-wave" style="--wave:var(--azul)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+    </section>
+    <!-- ==================================================================
+         10 · Convênios — carrossel automático
+         ================================================================== -->
+    <section id="convenios" class="convenios">
+      <div class="wrap">
+        <div class="conv-head reveal">
+          <span class="bar"></span>
+          <h2 class="h2">Convênios que <span class="conv-pill">atendemos</span></h2>
+          <p class="txt">Consulte a cobertura do seu plano para os nossos serviços.</p>
+        </div>
+
+        <!-- Carrossel: rola sozinho, pausa no hover/toque e permite arrastar.
+             FUSEX e Polícia Federal com espaço reservado até as logos chegarem. -->
+        <div class="conv-marquee" role="list" aria-label="Convênios atendidos">
+          <div class="conv-track">
+            <div class="conv-card" role="listitem"><img src="assets/img/80d1af8d906f684b1143fd3db8f21faa.webp" alt="Anafe Saúde" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/4ae57c2d059fbf3b326fd8efc755e3a2.webp" alt="STM — Superior Tribunal Militar" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/18b771eb5277c76ba31eb2a90edf6bac.webp" alt="FASCAL" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card conv-card--novo" role="listitem"><span class="conv-novo">Novidade</span><img src="assets/img/conv-fusex.webp" alt="FUSEX — Exército Brasileiro" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/39bccab19bf0bd459ee7f49ebc58c25d.webp" alt="TST Saúde" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/725efb7ecd93d6dfbc4b587bc80fd9d9.webp" alt="Unimed" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/1bb3ce0b78ae3101c89cff99cb245b79.webp" alt="STJ — Superior Tribunal de Justiça" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card conv-card--novo" role="listitem"><span class="conv-novo">Novidade</span><img src="assets/img/conv-pf.webp" alt="Polícia Federal — saúde da PF" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/37decac95ddbe2a8b332d1b6b256ad4f.webp" alt="TJDFT" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/bf3b1905642892a8503c521e745c2119.webp" alt="SIS — Senado Federal" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/aafbd36955481f781f0f3c93ad8a24d9.webp" alt="STF-Med" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/2147ee6cb4ce65d729d3da5d688f54e4.webp" alt="BC Saúde — Banco Central" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/40ebf3f7c0c3ac1a5c56bfd111135782.webp" alt="TRF Pró-Social" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/69dd65d605abc3d641a011a292463539.webp" alt="TRT Saúde 10" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/43eb7e74d7689c74ee8f7532c639eaf6.webp" alt="Plan-Assiste (MPU)" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/44faf7f64872a3b9b454ed0d731779cc.webp" alt="Saúde Caixa" loading="lazy" width="140" height="72"></div>
+            <div class="conv-card" role="listitem"><img src="assets/img/4bdf4bf5388a042a481a6047af59b894.webp" alt="SulAmérica" loading="lazy" width="140" height="72"></div>
+          </div>
+        </div>
+
+        <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20cobertura%20do%20meu%20conv%C3%AAnio%20no%20IMPI.">Entre em contato</a>
+      </div>
+          <svg class="sec-wave sec-wave--flip" style="--wave:#fff" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+    </section>
+    <!-- ==================================================================
+         11 · Unidades
+         ================================================================== -->
+    <section id="unidades" class="unidades">
+      <div class="wrap">
+        <div class="uni-head reveal">
+          <div class="col">
+            <span class="lbl">Unidades</span>
+            <h2 class="h2">Dois endereços <span class="r">em Brasília.</span></h2>
+          </div>
+          <div class="uni-hours">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2"></path></svg>Atendimento clínico: 8h às 22h</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Telefone: 8h às 18h</span>
+          </div>
+        </div>
+
+        <div class="uni-grid reveal-cards">
+          <!-- Lago Sul -->
+          <div class="card uni-card">
+            <div class="uni-photo">
+              <img src="assets/img/real-unidade-lagosul.webp" alt="Vista aérea da unidade IMPI Lago Sul, com o prédio e o estacionamento" loading="lazy">
+            </div>
+            <div class="uni-body">
+              <div class="uni-title"><b>Lago Sul</b><span class="uni-tag">Sede · NUTEA · High Tech</span></div>
+              <p class="small">SHIS QI 05, Chácara 85, Lago Sul, Brasília-DF</p>
+              <p class="small uni-tel"><span class="nowrap">(61) 3364-2745</span> · <span class="nowrap">(61) 98612-6370</span></p>
+              <div class="uni-actions">
+                <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&query=IMPI%20SHIS%20QI%2005%20Ch%C3%A1cara%2085%20Lago%20Sul%20Bras%C3%ADlia" target="_blank" rel="noopener">Como chegar</a>
+                <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI%20Lago%20Sul.">Agendar nesta unidade</a>
+              </div>
+            </div>
+          </div>
+          <!-- Águas Claras -->
+          <div class="card uni-card">
+            <div class="uni-photo">
+              <img src="assets/img/real-unidade-aguasclaras.webp" alt="Entrada da unidade IMPI Águas Claras, com a placa do instituto na parede, no Águas Claras Shopping" width="1400" height="875" loading="lazy">
+            </div>
+            <div class="uni-body">
+              <div class="uni-title"><b>Águas Claras</b><span class="uni-tag">Águas Claras Shopping</span></div>
+              <p class="small">Águas Claras Shopping, Sala 439, Brasília-DF</p>
+              <p class="small uni-tel"><span class="nowrap">(61) 3028-6922</span> · <span class="nowrap">(61) 99144-1917</span></p>
+              <div class="uni-actions">
+                <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&query=%C3%81guas%20Claras%20Shopping%20Bras%C3%ADlia" target="_blank" rel="noopener">Como chegar</a>
+                <a class="btn btn-red" href="https://wa.me/5561991441917?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI%20%C3%81guas%20Claras.">Agendar nesta unidade</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          <svg class="sec-wave" style="--wave:var(--azul)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+    </section>
+
+    <!-- ==================================================================
+         12 · CTA final — Venha nos visitar
+         ================================================================== -->
+    <section id="visite" class="visite">
+      <svg class="visite-deco" aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M-20 330 C 400 180, 900 400, 1460 140" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"></path><path d="M-20 370 C 500 250, 950 410, 1460 230" fill="none" stroke="#E30613" stroke-width="1.5"></path></svg>
+      <div class="wrap">
+        <div class="visite-copy reveal">
+          <span class="lbl lbl-w">Venha nos visitar</span>
+          <h2 class="h2 w">Venha <span class="rd">conhecer</span> nosso instituto</h2>
+          <p class="txt">Um espaço completo, preparado para acolher, avaliar e cuidar, com atendimento integrado e humanizado.</p>
+          <div class="visite-ic">
+            <div class="visite-ic-item"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21zM12 6.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg></span><span>Localização privilegiada</span></div>
+            <div class="visite-ic-item"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 6"></path></svg></span><span>Equipe especializada</span></div>
+            <div class="visite-ic-item"><span class="ic ic-sm ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h.5M8 12h.5M8 16h.5M15.5 12h1.5M15.5 16h1.5M2 21h20"></path></svg></span><span>Estrutura completa</span></div>
+            <div class="visite-ic-item"><span class="ic ic-sm ic-r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.5s-3.2-2-3.2-4.2A1.9 1.9 0 0 1 12 4.1a1.9 1.9 0 0 1 3.2 1.2c0 2.2-3.2 4.2-3.2 4.2zM3 14h3.5l4 1.2h2.5a1.8 1.8 0 0 1 0 3.6H9.5M13 18.8l5.5-3.3a1.7 1.7 0 0 1 2 2.6L15 22H6.5L3 20"></path></svg></span><span>Atendimento humanizado</span></div>
+          </div>
+        </div>
+        <div class="visite-card reveal">
+          <span class="bar"></span>
+          <p class="title">Venha conhecer nosso instituto e fazer um acolhimento com a nossa equipe.</p>
+          <a class="btn btn-red" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI." style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Agendar acolhimento</a>
+          <p class="small phones">Lago Sul <span class="nowrap">(61) 98612-6370</span> · Águas Claras <span class="nowrap">(61) 99144-1917</span></p>
+        </div>
+      </div>
+          <svg class="sec-wave sec-wave--flip" style="--wave:var(--azul-escuro)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C 300 14, 560 12, 820 40 S 1240 72, 1440 38 V80 H0 Z"></path></svg>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       Rodapé — responsável técnico obrigatório (saúde)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col foot-brand">
+          <div class="foot-logo">
+            <picture>
+              <source srcset="assets/img/logo-impi-branca.webp" type="image/webp">
+              <img src="assets/img/logo-impi-branca.png" alt="IMPI — Instituto de Medicina e Psicologia Integradas" width="726" height="250">
+            </picture>
+          </div>
+          <p class="small">Um lugar onde ciência, cuidado e acolhimento caminham juntos.</p>
+          <div class="foot-social">
+            <a href="https://instagram.com/institutoimpi" target="_blank" rel="noopener">Instagram</a>
+            <!-- TODO: links de YouTube, Facebook e LinkedIn quando o cliente enviar os perfis -->
+          </div>
+        </div>
+        <div class="foot-col">
+          <span class="cap">Lago Sul</span>
+          <p class="small">SHIS QI 05, Chácara 85, Lago Sul, Brasília-DF</p>
+          <p class="small"><span class="nowrap">(61) 3364-2745</span> · <span class="nowrap">(61) 98612-6370</span></p>
+        </div>
+        <div class="foot-col">
+          <span class="cap">Águas Claras</span>
+          <p class="small">Águas Claras Shopping, Sala 439, Brasília-DF</p>
+          <p class="small"><span class="nowrap">(61) 3028-6922</span> · <span class="nowrap">(61) 99144-1917</span></p>
+        </div>
+        <div class="foot-col foot-links">
+          <span class="cap">Institucional</span>
+          <!-- TODO: páginas institucionais pendentes (conteúdo com o cliente) -->
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Política de Cookies</a>
+          <a href="#">Trabalhe conosco</a>
+          <a href="#">Ouvidoria</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Responsável Técnico: Dr. Dalmo Garcia Leão | CRM 4453/DF</span>
+        <span class="foot-credit">Desenvolvido por <a href="https://www.instagram.com/oficialimpulse.io/" target="_blank" rel="noopener"><b>Impulse</b></a> <a class="foot-credit-ig" href="https://www.instagram.com/oficialimpulse.io/" target="_blank" rel="noopener" aria-label="Instagram da Impulse (@oficialimpulse.io)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>@oficialimpulse.io</a></span>
+        <span>© <span id="ano">2026</span> IMPI. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante (unidade Lago Sul) -->
+  <a class="wa-float" href="https://wa.me/5561986126370?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20acolhimento%20no%20IMPI." aria-label="Agendar acolhimento pelo WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
