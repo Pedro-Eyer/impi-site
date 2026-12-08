@@ -69,8 +69,18 @@
         e.preventDefault();
         if (dd.classList.contains("is-open")) closeDropdown(); else openDropdown();
       });
-      dd.addEventListener("mouseenter", function () { if (isDesktop()) openDropdown(); });
-      dd.addEventListener("mouseleave", function () { if (isDesktop()) closeDropdown(); });
+      // Pequena tolerância ao sair: o mouse pode escapar por um instante na diagonal até o painel.
+      var ddCloseTimer = null;
+      dd.addEventListener("mouseenter", function () {
+        if (!isDesktop()) return;
+        clearTimeout(ddCloseTimer);
+        openDropdown();
+      });
+      dd.addEventListener("mouseleave", function () {
+        if (!isDesktop()) return;
+        clearTimeout(ddCloseTimer);
+        ddCloseTimer = setTimeout(closeDropdown, 250);
+      });
       dd.addEventListener("focusout", function (e) {
         if (isDesktop() && !dd.contains(e.relatedTarget)) closeDropdown();
       });
