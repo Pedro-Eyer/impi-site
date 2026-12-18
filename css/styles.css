@@ -1008,6 +1008,14 @@ html:not(.js) .htx-panels { gap: 16px; }
   font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   line-height: 1; padding: 5px 8px; border-radius: 999px; pointer-events: none;
 }
+/* destaque com estrela: igual ao "Novidade", em azul mais claro para aparecer sobre o fundo marinho */
+.conv-card--estrela { position: relative; box-shadow: 0 0 0 2px #3E6FD8, 0 4px 14px rgba(0,42,99,.06); }
+.conv-estrela {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 20px;
+  background: #3E6FD8; border-radius: 999px; pointer-events: none;
+}
+.conv-estrela svg { width: 14px; height: 14px; fill: #fff; }
 .convenios .h2 { color: #fff; }
 .convenios .conv-head .txt { color: #D9E2F0; }
 .conv-logo-missing {
@@ -1501,3 +1509,36 @@ html:not(.js) .htx-panels { gap: 16px; }
   box-shadow: 0 2px 4px rgba(0,42,99,.07), 0 12px 24px rgba(0,42,99,.10), 0 32px 60px rgba(0,42,99,.18);
 }
 .area-card .ic { box-shadow: 0 0 0 6px var(--fundo-suave), 0 8px 18px rgba(0,42,99,.22); }
+
+/* ==========================================================================
+   Unidades no celular/tablet: um card por vez, com seletor no topo, setas e
+   deslizar para o lado (mesmo padrão das terapias; ver initUnidades no JS)
+   ========================================================================== */
+.uni-nav { display: none; }
+@media (max-width: 920px) {
+  .js .uni-switch { display: flex; flex-direction: column; gap: 18px; }
+  .js .uni-nav { display: flex; gap: 8px; }
+  .uni-tab {
+    all: unset; box-sizing: border-box; flex: 1 1 0; min-height: 44px; padding: 8px 14px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
+    font-family: var(--fonte); font-weight: 700; font-size: 14px; color: var(--azul);
+    background: #fff; border: 1.5px solid var(--borda); border-radius: 999px;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .uni-tab.is-active { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .uni-tab:focus-visible { outline: 2px solid var(--vermelho-claro); outline-offset: 2px; }
+  .js .uni-panels { position: relative; }
+  /* os dois cards na mesma célula: a altura não muda ao trocar */
+  .js .uni-grid { grid-template-columns: minmax(0, 1fr); }
+  .js .uni-card { grid-area: 1 / 1; visibility: hidden; }
+  .js .uni-card.is-active { visibility: visible; }
+  .uni-panels .ter-arrow { top: 238px; }   /* na divisão foto/conteúdo (foto de 260px) */
+}
+
+/* Psiquiatria no celular: um card por linha, porque os textos são longos e
+   "Acompanhamento" não cabe em duas colunas */
+@media (max-width: 560px) {
+  #psiquiatria .cond-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #psiquiatria .cond-card { padding: 12px 16px; gap: 14px; min-height: 56px; }
+  #psiquiatria .cond-card .label { font-size: 15px; line-height: 1.35; text-wrap: balance; }
+}

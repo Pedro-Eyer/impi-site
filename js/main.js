@@ -168,6 +168,7 @@
   initCerts();      // Certificações em carrossel no celular
   initTrust();      // Barra de confiança em faixa rolante no celular
   initEstrutura();  // Carrossel de fotos da estrutura
+  initUnidades();   // Seletor de unidades no celular
 
   function initConvenios() {
     var marquee = document.querySelector(".conv-marquee");
@@ -213,67 +214,91 @@
 
     // Distância exata de um ciclo: do 1º item até a sua cópia.
     var period = 0;
-    function measure() { period = firstClone.offsetLeft - items[0].offsetLeft; }
+    function measure() {
+      period = firstClone.getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+    }
     measure();
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
-    var paused = false, dragging = false, moved = false, startX = 0, startScroll = 0;
-    // pos é a posição real (float); scrollLeft arredonda para inteiro, por isso
-    // acumulamos aqui e só escrevemos no scrollLeft.
-    var pos = 0, speed = opts.speed || 0.6;
+    // Com trilho separado, move por transform (aceita fração de pixel: sem tremor).
+    // Quando o trilho é o próprio elemento com overflow, usa scrollLeft.
+    var useTransform = track !== scroller;
+    if (useTransform) { scroller.style.overflowX = "hidden"; track.style.willChange = "transform"; }
 
-    function wrap() {
+    var pos = 0;                                  // posição real, sempre entre 0 e period
+    var auto = reduce ? 0 : (opts.speed || 0.6) * 0.06; // px por ms (igual em telas de 60 e 120 Hz)
+    var vel = 0;                                  // inércia depois de soltar, em px por ms
+    var hover = false, dragging = false, moved = false;
+    var lastX = 0, lastT = 0, downX = 0;
+
+    function place(x) {
       if (period <= 0) return;
-      if (scroller.scrollLeft >= period) scroller.scrollLeft -= period;
-      else if (scroller.scrollLeft < 0) scroller.scrollLeft += period;
+      pos = ((x % period) + period) % period;     // loop contínuo nos dois sentidos
+      if (useTransform) track.style.transform = "translate3d(" + (-pos) + "px,0,0)";
+      else scroller.scrollLeft = pos;
     }
 
-    // Rolagem automática (desligada com "reduzir movimento").
-    if (!reduce) {
-      var tick = function () {
-        if (!paused && !dragging && period > 0 && active()) {
-          pos += speed;
-          if (pos >= period) pos -= period;
-          scroller.scrollLeft = pos;
+    var last = 0;
+    function tick(now) {
+      var dt = Math.min(now - last, 50); last = now;
+      if (!dragging && active()) {
+        if (Math.abs(vel) > 0.01) {
+          place(pos + vel * dt);
+          vel *= Math.exp(-dt / 325);             // desacelera aos poucos
+        } else {
+          vel = 0;
+          if (auto && !hover) place(pos + auto * dt);
         }
-        requestAnimationFrame(tick);
-      };
+      }
       requestAnimationFrame(tick);
     }
+    requestAnimationFrame(tick);
 
-    // Pausa ao passar o mouse ou tocar.
-    scroller.addEventListener("mouseenter", function () { paused = true; });
-    scroller.addEventListener("mouseleave", function () { paused = false; });
-    scroller.addEventListener("touchstart", function () { paused = true; }, { passive: true });
-    scroller.addEventListener("touchend", function () { paused = false; });
+    // Pausa só com mouse de verdade: no celular o toque simula "mouseenter"
+    // e a rolagem ficava parada para sempre.
+    scroller.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    scroller.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = false; });
 
     // Arrastar (mouse e toque). touch-action: pan-y deixa a rolagem vertical da página livre.
     scroller.style.touchAction = "pan-y";
     scroller.addEventListener("pointerdown", function (e) {
-      if (!active()) return;
-      dragging = true; moved = false; startX = e.clientX; startScroll = scroller.scrollLeft;
+      if (!active() || !e.isPrimary || e.button > 0) return;
+      dragging = true; moved = false; vel = 0;
+      downX = lastX = e.clientX; lastT = e.timeStamp;
       scroller.classList.add("is-dragging");
       try { scroller.setPointerCapture(e.pointerId); } catch (_) {}
     });
     scroller.addEventListener("pointermove", function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 3) moved = true;
-      scroller.scrollLeft = startScroll - dx;
+      if (!dragging || !e.isPrimary) return;
+      var dx = e.clientX - lastX, dt = e.timeStamp - lastT;
+      if (Math.abs(e.clientX - downX) > 3) moved = true;
+      place(pos - dx);
+      if (dt > 0) { vel = 0.7 * (-dx / dt) + 0.3 * vel; lastT = e.timeStamp; }
+      lastX = e.clientX;
     });
-    var endDrag = function (e) {
-      if (!dragging) return;
-      dragging = false; scroller.classList.remove("is-dragging"); wrap();
-      pos = scroller.scrollLeft; // ressincroniza a rolagem automática
-      try { scroller.releasePointerCapture(e.pointerId); } catch (_) {}
-    };
+    function endDrag(e) {
+      if (!dragging || !e.isPrimary) return;
+      dragging = false; scroller.classList.remove("is-dragging");
+      // sem impulso se o dedo parou antes de soltar, se o gesto virou rolagem da página
+      // ou com "reduzir movimento"
+      if (reduce || !moved || e.type === "pointercancel" || e.timeStamp - lastT > 80) vel = 0;
+      vel = Math.max(-3, Math.min(3, vel));
+    }
     scroller.addEventListener("pointerup", endDrag);
     scroller.addEventListener("pointercancel", endDrag);
     // Evita clique acidental logo após arrastar.
     scroller.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 
+    // Trackpad: gesto horizontal move o carrossel.
+    scroller.addEventListener("wheel", function (e) {
+      if (!active() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); vel = 0; place(pos + e.deltaX);
+    }, { passive: false });
+
     window.addEventListener("resize", function () {
       measure();
-      if (!active()) { pos = 0; scroller.scrollLeft = 0; }
+      if (!active()) { pos = 0; vel = 0; scroller.scrollLeft = 0; }
     });
   }
 
@@ -483,6 +508,49 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(layout);
     } else { visible = true; restart(); }
+  }
+
+  // Unidades: no celular mostra um card por vez (seletor, setas e deslizar).
+  // No computador o CSS deixa os dois lado a lado e esconde os controles.
+  function initUnidades() {
+    var box = document.querySelector(".uni-panels");
+    if (!box) return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".uni-tab"));
+    var cards = Array.prototype.slice.call(box.querySelectorAll(".uni-card"));
+    var current = 0;
+
+    function show(i) {
+      current = (i + cards.length) % cards.length;
+      cards.forEach(function (c, k) { c.classList.toggle("is-active", k === current); });
+      tabs.forEach(function (b, k) {
+        b.classList.toggle("is-active", k === current);
+        b.setAttribute("aria-pressed", k === current ? "true" : "false");
+      });
+    }
+    tabs.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
+
+    [["prev", -1, "Unidade anterior", "M15 6l-6 6 6 6"], ["next", 1, "Próxima unidade", "M9 6l6 6-6 6"]].forEach(function (a) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "ter-arrow ter-arrow--" + a[0];
+      btn.setAttribute("aria-label", a[2]);
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + a[3] + '"></path></svg>';
+      btn.addEventListener("click", function () { show(current + a[1]); });
+      box.appendChild(btn);
+    });
+
+    var mobileMq = window.matchMedia("(max-width: 920px)");
+    var sx = 0, sy = 0, tracking = false;
+    box.addEventListener("touchstart", function (e) {
+      tracking = mobileMq.matches && e.touches.length === 1;
+      if (tracking) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // gesto vertical = rolar a página
+      show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   function initEstrutura() {
