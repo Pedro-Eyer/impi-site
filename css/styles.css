@@ -1008,14 +1008,6 @@ html:not(.js) .htx-panels { gap: 16px; }
   font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   line-height: 1; padding: 5px 8px; border-radius: 999px; pointer-events: none;
 }
-/* destaque com estrela: igual ao "Novidade", em azul mais claro para aparecer sobre o fundo marinho */
-.conv-card--estrela { position: relative; box-shadow: 0 0 0 2px #3E6FD8, 0 4px 14px rgba(0,42,99,.06); }
-.conv-estrela {
-  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; justify-content: center; width: 40px; height: 20px;
-  background: #3E6FD8; border-radius: 999px; pointer-events: none;
-}
-.conv-estrela svg { width: 14px; height: 14px; fill: #fff; }
 .convenios .h2 { color: #fff; }
 .convenios .conv-head .txt { color: #D9E2F0; }
 .conv-logo-missing {
