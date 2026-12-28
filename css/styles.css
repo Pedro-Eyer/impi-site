@@ -1,8 +1,8 @@
 /* ==========================================================================
    Site IMPI — estilos
-   Tokens e componentes da identidade do MVP (design 08/10).
+   Tokens e componentes da identidade visual.
    Ordem do arquivo: tokens · base · utilitários · header · hero ·
-   barra de confiança · nossa história · (demais seções a seguir)
+   barra de confiança · nossa história · demais seções
    ========================================================================== */
 
 /* --- Tokens ------------------------------------------------------------- */
@@ -308,7 +308,7 @@ section[id] { scroll-margin-top: 90px; }
 .hist-axis-seg { flex: 1; height: 2px; border-radius: 2px; }
 .hist-axis-seg--red { background: var(--vermelho); }
 .hist-axis-seg--navy { background: var(--azul); }
-.hist-axis-mid { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a94a8; white-space: nowrap; }
+.hist-axis-mid { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B6780; white-space: nowrap; }
 .hist-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .hist-card { display: flex; flex-direction: column; gap: 12px; }
 .hist-card-media { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--fundo-suave); }
@@ -724,7 +724,6 @@ html:not(.js) .ter-layout { display: flex; flex-direction: column; gap: 24px; }
 .ter-noimg .ic { width: 128px; height: 128px; box-shadow: 0 0 0 10px rgba(255,255,255,.08); }
 .ter-noimg .ic svg { width: 60px; height: 60px; stroke-width: 1.3; }
 .ter-num { position: absolute; left: 16px; top: 16px; background: rgba(0,18,51,.85); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 7px 12px; border-radius: 999px; }
-.foto-pendente { position: absolute; right: 16px; top: 16px; border: 1px dashed rgba(255,255,255,.6); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
 .ter-content { padding: 32px 36px 36px; display: flex; flex-direction: column; gap: 16px; }
 .ter-content { flex: 1; }
 .ter-content > .btn:last-child { margin-top: auto; }
@@ -1039,12 +1038,12 @@ html:not(.js) .htx-panels { gap: 16px; }
 .uni-photo .ic { position: relative; }
 .uni-photo .ph-label { position: relative; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5B6780; }
 .uni-photo .ph-deco { position: absolute; inset: 0; width: 100%; height: 100%; }
-.uni-body { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.uni-body { flex: 1; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
 .uni-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .uni-title b { font-weight: 900; font-size: 26px; color: var(--azul); }
 .uni-tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--azul); background: var(--fundo-suave); border-radius: 999px; padding: 6px 12px; }
 .uni-tel { font-weight: 700; color: var(--azul); }
-.uni-actions { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
+.uni-actions { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; margin-top: auto; }
 .uni-actions .btn { min-height: 48px; padding: 0 22px; }
 
 /* ==========================================================================
@@ -1078,7 +1077,12 @@ html:not(.js) .htx-panels { gap: 16px; }
 .site-footer a { color: #C8D3E6; text-decoration: none; opacity: .85; }
 .site-footer a:hover { opacity: 1; color: #fff; }
 .foot-col .cap { color: #fff; }
-.foot-links { font-size: 14px; }
+.foot-links { font-size: 14px; gap: 2px; }
+.foot-links .cap { margin-bottom: 4px; }
+.foot-links a, .foot-social a, .foot-credit a { padding: 5px 0; } /* área de toque */
+/* telefones clicáveis: mantêm a aparência do texto ao redor */
+a[href^="tel:"] { color: inherit; text-decoration: none; display: inline-block; padding: 2px 0; opacity: 1; }
+a[href^="tel:"]:hover { text-decoration: underline; }
 .foot-credit { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .foot-credit .foot-credit-ig { margin-left: 8px; }
 .foot-credit b { font-weight: 800; letter-spacing: .02em; }
@@ -1534,3 +1538,72 @@ html:not(.js) .htx-panels { gap: 16px; }
   #psiquiatria .cond-card { padding: 12px 16px; gap: 14px; min-height: 56px; }
   #psiquiatria .cond-card .label { font-size: 15px; line-height: 1.35; text-wrap: balance; }
 }
+
+/* ==========================================================================
+   Páginas institucionais (privacidade, cookies, trabalhe conosco, ouvidoria)
+   ========================================================================== */
+.inst-hero { background: linear-gradient(180deg, var(--azul) 0%, var(--azul-escuro) 100%); color: #fff; padding: 164px 0 72px; }
+.inst-hero h1 { font-weight: 900; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -.01em; margin: 20px 0 14px; }
+.inst-hero .txt { color: #C8D3E6; }
+/* abas entre as páginas institucionais; no celular deslizam para o lado */
+.inst-tabs { background: #fff; border-bottom: 1px solid var(--borda); }
+.inst-tabs .wrap { display: flex; gap: 36px; overflow-x: auto; scrollbar-width: none; }
+.inst-tabs .wrap::-webkit-scrollbar { display: none; }
+.inst-tabs a { flex: none; padding: 20px 0 17px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s; }
+.inst-tabs a:hover { border-bottom-color: var(--borda); }
+.inst-tabs a:focus-visible { outline-offset: -3px; }
+.inst-tabs a[aria-current] { color: var(--vermelho); border-bottom-color: var(--vermelho); }
+.inst-main { padding: 72px 0 104px; }
+.inst-legal { display: grid; grid-template-columns: 280px minmax(0, 760px); gap: 72px; align-items: start; }
+.inst-toc { position: sticky; top: 100px; max-height: calc(100vh - 124px); overflow-y: auto; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.4; }
+.inst-toc .cap { margin-bottom: 8px; }
+.inst-toc a { text-decoration: none; font-weight: 600; padding: 7px 12px; border-left: 3px solid var(--borda); border-radius: 0 10px 10px 0; transition: background-color .2s, color .2s, border-color .2s; }
+.inst-toc a:hover { background: var(--fundo-suave); }
+.inst-toc a:focus-visible { outline-offset: -2px; }
+/* seção atual: destaque no índice e no título do texto */
+.inst-toc a[aria-current] { color: var(--vermelho); background: var(--fundo-suave); border-left-color: var(--vermelho); font-weight: 800; }
+.inst-legal h2 { transition: color .3s; }
+.inst-legal h2.is-active { color: var(--vermelho); }
+.inst-text { font-size: 17px; line-height: 1.7; overflow-wrap: break-word; }
+.inst-text p, .inst-text ol, .inst-text ul { margin: 0 0 18px; }
+.inst-text ol, .inst-text ul { padding-left: 26px; }
+.inst-text li { margin-bottom: 8px; }
+.inst-text h2, .inst-box h2 { font-weight: 800; font-size: 26px; line-height: 1.2; color: var(--azul); margin: 0 0 16px; }
+.inst-legal h2 { scroll-margin-top: 100px; }
+.inst-legal .inst-text > * + h2 { margin-top: 44px; }
+.inst-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.inst-box { border: 1px solid rgba(0,42,99,.1); box-shadow: 0 2px 6px rgba(0,42,99,.08), 0 14px 28px rgba(0,42,99,.12), 0 32px 48px -18px rgba(0,42,99,.26); padding: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; line-height: 1.65; }
+/* coluna de texto ao lado do card: o título fica na mesma linha do título do card */
+.inst-intro { padding: 37px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; line-height: 1.65; }
+.inst-intro h2 { font-weight: 800; font-size: 26px; line-height: 1.2; color: var(--azul); margin: 0; }
+/* seta que leva o olhar do texto para o card (à direita; no celular, para baixo) */
+.inst-seta { width: 100%; display: flex; align-items: center; margin-top: 14px; color: var(--vermelho); }
+.inst-seta::before { content: ""; flex: 1; height: 3px; border-radius: 2px; margin-right: -14px; background: linear-gradient(90deg, rgba(227,6,19,0), var(--vermelho) 60%); }
+.inst-seta svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.inst-box h2 { margin: 0; }
+.inst-box label { width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: var(--azul); }
+.inst-box input, .inst-box textarea { width: 100%; font: 500 16px/1.5 var(--fonte); color: var(--texto); background: #fff; border: 1px solid #7C8AA3; border-radius: 12px; padding: 12px 14px; }
+.inst-box textarea { resize: vertical; }
+button.btn { border: 0; font-family: inherit; cursor: pointer; }
+.site-footer a[aria-current="page"] { color: #fff; opacity: 1; font-weight: 700; }
+@media (max-width: 920px) {
+  .inst-hero { padding: 128px 0 52px; }
+  .inst-main { padding: 48px 0 72px; }
+  .inst-legal, .inst-duo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .inst-duo { gap: 24px; }
+  .inst-intro { padding: 0; }
+  .inst-seta { flex-direction: column; margin-top: 4px; }
+  .inst-seta::before { flex: none; width: 3px; height: 44px; margin: 0 0 -17px; background: linear-gradient(180deg, rgba(227,6,19,0), var(--vermelho) 60%); }
+  .inst-seta svg { transform: rotate(90deg); }
+  .inst-toc { position: static; max-height: none; }
+  .inst-box { padding: 26px 22px; }
+}
+
+/* telas de até 375px: a faixa de certificações acompanha a margem menor da página */
+@media (max-width: 380px) { .certs-list { margin: 0 -16px; padding-left: 16px; padding-right: 16px; } }
+
+/* Página de erro 404 */
+.erro { min-height: 100vh; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; color: #fff; background: linear-gradient(180deg, var(--azul) 0%, var(--azul-escuro) 100%); }
+.erro img { width: 200px; margin-bottom: 16px; }
+.erro h1 { font-weight: 900; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; }
+.erro .btn { margin-top: 12px; }

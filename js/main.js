@@ -28,6 +28,7 @@
     // Sem animação: mostra tudo de uma vez.
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
   } else {
+    // Limite baixo: blocos bem mais altos que a tela (celular deitado) também precisam aparecer.
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -35,7 +36,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px -10% 0px" });
     reveals.forEach(function (el) { observer.observe(el); });
   }
 
@@ -169,6 +170,79 @@
   initTrust();      // Barra de confiança em faixa rolante no celular
   initEstrutura();  // Carrossel de fotos da estrutura
   initUnidades();   // Seletor de unidades no celular
+  initAbas();       // Abas entre as páginas institucionais
+
+  // No celular, desliza a barra para deixar a aba da página atual à vista.
+  function initAbas() {
+    var barra = document.querySelector(".inst-tabs .wrap");
+    var atual = barra && barra.querySelector("[aria-current]");
+    if (!atual) return;
+    var b = barra.getBoundingClientRect(), a = atual.getBoundingClientRect();
+    barra.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+  }
+
+  initIndice();     // Índice "Nesta página" (políticas): destaca a seção atual
+
+  // Destaca no índice e no texto a seção que está sendo lida.
+  function initIndice() {
+    var toc = document.querySelector(".inst-toc");
+    if (!toc) return;
+    var itens = Array.prototype.map.call(toc.querySelectorAll("a"), function (link) {
+      return { link: link, titulo: document.getElementById(link.getAttribute("href").slice(1)) };
+    }).filter(function (i) { return i.titulo; });
+    var atual = null;
+    var clicado = null; // vale até a pessoa rolar: seções curtas do fim não chegam ao topo da tela
+
+    function ativar(item) {
+      if (item === atual) return;
+      if (atual) {
+        atual.link.removeAttribute("aria-current");
+        atual.titulo.classList.remove("is-active");
+      }
+      atual = item;
+      if (!item) return;
+      item.link.setAttribute("aria-current", "true");
+      item.titulo.classList.add("is-active");
+      // Se o índice tiver rolagem própria (tela baixa), mantém o item ativo à vista.
+      var t = toc.getBoundingClientRect(), l = item.link.getBoundingClientRect();
+      if (l.top < t.top) toc.scrollTop -= t.top - l.top + 12;
+      else if (l.bottom > t.bottom) toc.scrollTop += l.bottom - t.bottom + 12;
+    }
+    function atualizar() {
+      if (clicado) { ativar(clicado); return; }
+      var item = null;
+      itens.forEach(function (i) { if (i.titulo.getBoundingClientRect().top <= 140) item = i; });
+      ativar(item);
+    }
+    itens.forEach(function (i) {
+      i.link.addEventListener("click", function () { clicado = i; atualizar(); });
+      if (i.link.hash === location.hash) clicado = i;
+    });
+    ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        if (!toc.contains(e.target)) clicado = null;
+      }, { passive: true });
+    });
+    window.addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
+  }
+
+  initOuvidoria();  // Formulário da Ouvidoria (página institucional)
+
+  // Junta os campos do formulário em uma mensagem e abre o WhatsApp.
+  function initOuvidoria() {
+    var form = document.getElementById("form-ouvidoria");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var linhas = ["Ouvidoria IMPI"];
+      [["Nome", "ouv-nome"], ["Telefone", "ouv-telefone"], ["E-mail", "ouv-email"], ["Mensagem", "ouv-mensagem"]].forEach(function (c) {
+        var valor = document.getElementById(c[1]).value.trim();
+        if (valor) linhas.push(c[0] + ": " + valor);
+      });
+      window.open(form.action + "?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
+    });
+  }
 
   function initConvenios() {
     var marquee = document.querySelector(".conv-marquee");
