@@ -1,0 +1,24 @@
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Sempre abrir a versao segura (https)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?impi\.com\.br$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Enderecos do site antigo
+RewriteRule ^webmail/?$ https://webmail.impi.com.br/ [R=302,L]
+RewriteRule ^contato/?$ /#unidades [R=301,NE,L]
+RewriteRule ^servicos/?$ /#areas [R=301,NE,L]
+RewriteRule ^convenios/?$ /#convenios [R=301,NE,L]
+RewriteRule ^(quem-somos|nossos-profissionais)/?$ /#historia [R=301,NE,L]
+RewriteRule ^quando-devo-procurar-um-psicologo/?$ /#psicologia [R=301,NE,L]
+RewriteRule ^projeto-impi-nutea-transformando-vidas-no-coracao-de-brasilia/?$ /#nutea [R=301,NE,L]
+RewriteRule ^(blog|impi-cast|harmonia-mente-corpo-desvendando-o-poder-das-praticas-holisticas-de-saude|um-guia-completo-para-impulsionar-seu-sistema-imunologico-e-fortalecer-sua-saude|desbravando-o-cenario-do-bem-estar-os-ultimos-insights-em-saude)/?$ / [R=302,L]
+</IfModule>
